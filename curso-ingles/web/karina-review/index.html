@@ -133,10 +133,7 @@ footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var
 <main>
 <div class="brand">The English Skyrocket · Review &amp; conversation lesson · Level B2</div>
 <div class="hero"><div class="tile">60<small>MINUTES</small></div><div><h1>Welcome Back, Karina!</h1><p class="sub">Four weeks away. Let's review Lessons 1 to 6 and get you talking again.</p></div></div>
-<div class="bar" role="region" aria-label="Lesson timer">
-  <div class="row"><span class="clock" id="clock">60:00</span><button class="btn" id="go">Start lesson</button><button class="btn sec" id="rst">Reset</button><span class="now" id="now">Press start. The bar shows the current stage.</span></div>
-  <nav id="nav" aria-label="Lesson sections"></nav>
-</div>
+<div class="bar" role="navigation" aria-label="Lesson sections"><nav id="nav"></nav></div>
 
 <section id="plan">
   <div class="tab"><b>i</b><span>Lesson plan</span></div>
@@ -323,16 +320,11 @@ $$('.ex[data-ex]').forEach(ex=>{
   reset.onclick=()=>{items.forEach(el=>{setVal(el,'');mark(el,null)});score.textContent='';save()};
 });
 
-// ---------- timer, nav ----------
-const STAGES=[["s1","Catch-up",5],["s2","Words",8],["s3","Grammar talk",15],["s4","Pronunciation",10],["s5","Role-plays",12],["s6","Mistake board",5],["s7","Wrap-up",5]];
-$('#nav').innerHTML=[['plan','Plan']].concat(STAGES.map(s=>[s[0],s[1]])).map(s=>`<a href="#${s[0]}" data-t="${s[0]}">${s[1]}</a>`).join('');
-let t0=null,paused=0,tick=null; const TOTAL=3600;
-const fmt=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
-function stageAt(sec){let acc=0;for(const s of STAGES){acc+=s[2]*60;if(sec<acc)return s}return STAGES[STAGES.length-1]}
-function update(){const el=paused+(t0?Math.floor((Date.now()-t0)/1000):0);$('#clock').textContent=fmt(TOTAL-el);const s=stageAt(el);$('#now').textContent=el>=TOTAL?'Time is up. Wrap up!':'Now: '+s[1]+' ('+s[2]+' min plan)';$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===s[0]&&!!t0))}
-$('#go').onclick=()=>{if(t0){paused+=Math.floor((Date.now()-t0)/1000);t0=null;clearInterval(tick);$('#go').textContent='Resume'}else{t0=Date.now();tick=setInterval(update,500);$('#go').textContent='Pause'}update()};
-$('#rst').onclick=()=>{t0=null;paused=0;clearInterval(tick);$('#go').textContent='Start lesson';$('#clock').textContent='60:00';$('#now').textContent='Press start. The bar shows the current stage.';$$('#nav a').forEach(a=>a.classList.remove('on'))};
-
+// ---------- nav ----------
+const STAGES=[["s1","Catch-up"],["s2","Words"],["s3","Grammar talk"],["s4","Pronunciation"],["s5","Role-plays"],["s6","Mistake board"],["s7","Wrap-up"]];
+$('#nav').innerHTML=[['plan','Plan']].concat(STAGES).map(s=>`<a href="#${s[0]}" data-t="${s[0]}">${s[1]}</a>`).join('');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))})},{rootMargin:'-30% 0px -60% 0px'}):null;
+if(io)['plan'].concat(STAGES.map(s=>s[0])).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
 // ---------- self rating, homework ----------
 const RATES=["I can use the new vocabulary in my own sentences","I can choose the right tense","I can pronounce the tricky words","I understood the listening","I can explain my ideas fluently"];
 $('#rates').innerHTML=RATES.map((r,i)=>`<div class="range"><span>${r}</span><input type="range" min="1" max="5" value="${store.get('rate'+i)||3}" data-r="${i}" aria-label="${r}"><b id="rv${i}">${store.get('rate'+i)||3}/5</b></div>`).join('');
