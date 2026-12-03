@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Past Simple Lesson</title>
+
+<style>
+/* Layout: a printed-workbook feel. White page, navy ink, yellow tabs; one sticky lesson bar; cards for activities. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--blue:#7CC4FF;--bluet:#E6F3FF;--mint:#7EE0B8;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--red:#D64538;--redt:#FDE8E5;--green:#1B7F5C;--text:#0B1B33;--amber:#B45309;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+main{max-width:900px;margin:0 auto;padding-inline:18px;padding-bottom:80px}
+img{display:block}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding-top:24px}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:8px 18px;text-align:center;font:700 44px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.sub{color:var(--grey);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#fffffff2;border-bottom:1px solid var(--line);margin-inline:-18px;padding:8px 18px}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 20px var(--head);background:var(--navy);color:var(--yel);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.now{font-size:14px;color:var(--grey);flex:1 1 200px;min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:6px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+nav a.on{background:var(--yel);border-color:var(--yel)}
+section{padding-top:36px}
+.tab{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab b{background:var(--navy);color:var(--yel);border-radius:6px;min-width:28px;text-align:center;font-size:14px;padding:2px 6px}
+.tab span{background:var(--yel);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 14px}
+.tab em{font-style:normal;font-size:13px;color:var(--grey);margin-left:4px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:24px 0 8px}
+p{margin:.4em 0}
+.hint{color:var(--grey);font-size:15px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}
+.yelt{background:var(--yelt);border-color:#F2D869}.bluet{background:var(--bluet);border-color:#B7D9F5}.mintt{background:var(--mintt);border-color:#BFE9D6}.lilt{background:var(--lil);border-color:#D8CEF7}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.c1{background:var(--yelt)}.c2{background:var(--bluet)}.c3{background:var(--mintt)}.c4{background:var(--lil)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.audio .n{background:var(--yel);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.audio .t{font-weight:700;font-size:15px;flex:1 1 160px;min-width:0}
+.audio audio{flex:1 1 260px;min-width:200px;height:38px}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo.wide img{aspect-ratio:21/9}
+.photo figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.flash{perspective:900px;cursor:pointer;min-height:132px}
+.flash .in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .in{transform:rotateY(180deg)}
+.flash .a,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash .a{background:var(--bluet);align-items:center;text-align:center;font:700 22px var(--head);color:var(--navy)}
+.flash .a small{font:600 12px var(--body);color:var(--grey);display:block;margin-top:4px}
+.flash .b{background:var(--yelt);transform:rotateY(180deg);font-size:14px;line-height:1.35;overflow:auto}
+.flash .b i{color:var(--grey)}
+.flash .b u{text-decoration:none;color:var(--amber);font-weight:700}
+.ex{margin:20px 0 8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.exh{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:6px}
+.exh b{flex:none;background:var(--navy);color:var(--yel);border-radius:7px;width:30px;height:30px;text-align:center;line-height:30px;font-family:var(--head);font-size:18px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bluet);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.item .q{flex:1 1 240px;min-width:0}
+input.ans,select.ans,textarea,input.free{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--text);min-width:0;max-width:100%}
+input.ans{width:min(100%,300px)}
+input.ans.w{width:min(100%,520px)}
+select.ans{padding:5px 6px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.flash:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer;color:var(--text)}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.good{border-color:var(--mint)!important;background:var(--mintt)!important}
+.bad{border-color:#E5574B!important;background:var(--redt)!important}
+.opts.good,.opts.bad{background:none!important;border:0!important}
+.opts.good button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.opts.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.btn{font:700 15px var(--body);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--yel);color:var(--navy)}
+.btn.sec{background:var(--panel);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--navy)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;background:var(--yelt);border:1px solid #F2D869;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:6px}
+.model{display:none;background:var(--mintt);border:1px solid #BFE9D6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.model.show{display:block}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.7}
+.text{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.75}
+.text mark{background:var(--yelt);border-bottom:2px solid var(--yel);border-radius:3px;padding:0 2px;cursor:help;color:inherit}
+.wrong{text-decoration:line-through;color:var(--grey)}
+.ok{color:var(--green);font-weight:700}
+.chip{display:inline-block;background:var(--bluet);border:1px solid #B7D9F5;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.say{cursor:pointer;border:0;background:none;font-size:15px;padding:0 4px;color:var(--grey)}
+.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.range span{flex:1 1 220px}
+.range input{accent-color:var(--navy);flex:1 1 140px}
+.mat{display:flex;flex-direction:column;gap:6px}
+.mat .ico{aspect-ratio:4/3;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;color:var(--grey)}
+.mat b{font-family:var(--head);font-size:19px;color:var(--navy)}
+footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}html{scroll-behavior:auto}}
+
+.station{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.station h3{margin:0 0 4px;font-size:22px}
+.station .rv{font-size:15px;margin:2px 0 8px}
+.station ol{margin:6px 0;padding-left:22px}.station li{margin:3px 0}
+.station .fr{font-size:14px;background:#ffffffaa;border-radius:10px;padding:6px 10px;margin:8px 0}
+.station .cc{font-size:14px;margin-top:6px}
+.role{border:2px dashed #9AA7BD;border-radius:14px;padding:12px 14px;background:#fff}
+.role b.who{background:var(--navy);color:var(--yel);border-radius:999px;padding:1px 10px;font-size:13px;margin-right:6px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+.ph2{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph2 b{position:absolute;left:8px;top:8px;background:var(--navy);color:var(--yel);border-radius:999px;width:28px;height:28px;text-align:center;line-height:28px}
+
+.pgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.pgrid4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
+
+<main>
+<div class="brand">The English Skyrocket · Lesson · Level A2</div>
+<div class="hero"><div class="tile">A2<small>LEVEL</small></div><div><h1>Past Simple: What Did You Do?</h1><p class="sub">Talk and read about finished actions: yesterday, last weekend, last year</p></div></div>
+<div class="bar" role="navigation" aria-label="Lesson sections"><nav id="nav"></nav></div>
+
+<section id="plan">
+  <div class="tab"><b>i</b><span>Lesson plan</span></div>
+  <h2>Today's route</h2>
+  <div class="tbl"><table><thead><tr><th>Min</th><th>Stage</th><th>What we do</th><th>Skill</th></tr></thead><tbody>
+  <tr><td>0–5</td><td>1 Warm-up</td><td>Five questions about yesterday and last weekend</td><td>Speaking</td></tr>
+  <tr><td>5–15</td><td>2 Explanation</td><td>Past Simple in 5 steps: +, –, ?, regular, irregular</td><td>Grammar</td></tr>
+  <tr><td>15–30</td><td>3 Reading</td><td>"Mia's Surprise Weekend" with audio</td><td>Reading + listening</td></tr>
+  <tr><td>30–42</td><td>4 Practice</td><td>Choose, complete, match, sounds, dictation</td><td>Accuracy</td></tr>
+  <tr><td>42–57</td><td>5 Conversation</td><td>Ask and answer, model dialogue, two truths and a lie, photo stories</td><td>Fluency</td></tr>
+  <tr><td>57–60</td><td>6 Wrap-up</td><td>How did it go? Homework</td><td>Reflection</td></tr>
+  </tbody></table></div>
+  <p class="hint">Tip: tap a flashcard or a highlighted word to see more. Use <b>Check</b>, <b>Show answers</b> and <b>Reset</b> under each exercise.</p>
+</section>
+
+<section id="s1">
+  <div class="tab"><b>1</b><span>Warm-up</span><em>5 min</em></div>
+  <h2>Talk about the past</h2>
+  <div class="audio"><span class="n">🎧 1</span><span class="t">Five questions</span><audio controls preload="none" src="audio/p2-warmup.mp3"></audio></div>
+  <div class="grid g2">
+    <div class="card c1"><b>1</b> What did you do yesterday?<br><b>2</b> Where did you go last weekend?<br><b>3</b> What did you eat for dinner last night?</div>
+    <div class="card c2"><b>4</b> Did you watch a movie or a series last week?<br><b>5</b> What did you do on your last birthday?</div>
+  </div>
+  <div class="box lilt"><b>Answer with:</b> "Yesterday I…" · "Last weekend I went to…" · "I didn't…" · "Yes, I did. / No, I didn't."</div>
+  <details><summary>Teacher notes</summary><p>Keep it light: 1 minute each. Do not correct yet. Write on the board 3 past verbs she uses (right or wrong) and come back to them in the explanation.</p></details>
+</section>
+
+<section id="s2">
+  <div class="tab"><b>2</b><span>Explanation</span><em>10 min</em></div>
+  <h2>Past Simple in 5 steps</h2>
+  <p>Use the <b>Past Simple</b> for <b>finished actions</b> in the past: <i>yesterday, last week, two days ago, in 2020</i>.</p>
+  <div class="grid g3">
+    <div class="card c3"><b>1 · Positive (+)</b><br>subject + <b>past verb</b><br>I <b>visited</b> my aunt.<br>She <b>went</b> home.</div>
+    <div class="card c1"><b>2 · Negative (–)</b><br>subject + <b>didn't</b> + <b>base verb</b><br>I <b>didn't visit</b> my aunt.<br>She <b>didn't go</b> home.</div>
+    <div class="card c2"><b>3 · Question (?)</b><br><b>Did</b> + subject + <b>base verb</b>?<br><b>Did</b> you <b>visit</b> your aunt?<br>Yes, I <b>did</b>. / No, I <b>didn't</b>.</div>
+  </div>
+  <div class="box bluet"><b>Golden rule:</b> after <b>did / didn't</b> the verb goes back to the <b>base form</b>: "Did she <b>go</b>?" (not "Did she went?").</div>
+  <h3>4 · Regular verbs: add <i>-ed</i></h3>
+  <div class="tbl"><table><thead><tr><th>Rule</th><th>Base → Past</th></tr></thead><tbody>
+  <tr><td>most verbs: + <b>-ed</b></td><td>work → work<b>ed</b> · watch → watch<b>ed</b></td></tr>
+  <tr><td>ends in <b>-e</b>: + <b>-d</b></td><td>like → like<b>d</b> · live → live<b>d</b></td></tr>
+  <tr><td>consonant + <b>y</b>: <b>-ied</b></td><td>study → stud<b>ied</b> · try → tr<b>ied</b></td></tr>
+  <tr><td>short verb (1 vowel + 1 consonant): double the consonant</td><td>stop → sto<b>pped</b> · plan → pla<b>nned</b></td></tr>
+  </tbody></table></div>
+  <div class="audio"><span class="n">🎧 2</span><span class="t">The sound of -ed: /t/, /d/ and /ɪd/</span><audio controls preload="none" src="audio/p3-ed.mp3"></audio></div>
+  <div class="grid g3"><div class="box mintt"><b>/t/</b> worked, watched, stopped, liked</div><div class="box yelt"><b>/d/</b> played, loved, studied, called</div><div class="box lilt"><b>/ɪd/</b> wanted, needed, visited, decided (after t or d)</div></div>
+  <h3>5 · Irregular verbs: learn them</h3>
+  <div class="audio"><span class="n">🎧 3</span><span class="t">12 irregular verbs: listen and repeat</span><audio controls preload="none" src="audio/p4-irregular.mp3"></audio></div>
+  <div class="tbl"><table><thead><tr><th colspan="6">Common irregular verbs</th></tr></thead><tbody>
+  <tr><td>go → <b>went</b></td><td>have → <b>had</b></td><td>see → <b>saw</b></td><td>eat → <b>ate</b></td><td>take → <b>took</b></td><td>buy → <b>bought</b></td></tr>
+  <tr><td>get → <b>got</b></td><td>make → <b>made</b></td><td>say → <b>said</b></td><td>come → <b>came</b></td><td>drink → <b>drank</b></td><td>write → <b>wrote</b></td></tr>
+  <tr><td colspan="6"><b>to be</b> → I/he/she/it <b>was</b> · you/we/they <b>were</b> · negative: <b>wasn't / weren't</b> · question: <b>Was</b> he…? <b>Were</b> you…?</td></tr>
+  </tbody></table></div>
+  <div class="box yelt"><b>Dica Brasil:</b> ✘ Did you <span class="wrong">went</span>? → ✔ Did you <b>go</b>? · ✘ I <span class="wrong">goed</span> → ✔ I <b>went</b> · ✘ I didn't <span class="wrong">saw</span> → ✔ I didn't <b>see</b> · ✘ Yesterday I <span class="wrong">am</span> tired → ✔ I <b>was</b> tired.</div>
+  <details><summary>Teacher notes</summary><p>Ten minutes maximum. Ask her to say the three forms of one verb before moving on (I went / I didn't go / Did I go?). For irregular verbs use the audio, then play 'I say the base verb, you say the past'. Keep a short list in her Live Language Doc.</p></details>
+</section>
+
+<section id="s3">
+  <div class="tab"><b>3</b><span>Reading</span><em>15 min</em></div>
+  <h2>Mia's Surprise Weekend</h2>
+  <div class="steps"><b class="t">What to do</b><ol><li>Read the text once while you listen to the audio.</li><li>Read it again alone. Tap the highlighted past verbs.</li><li>Do the Reading check.</li></ol></div>
+  <div class="audio"><span class="n">🎧 4</span><span class="t">Listen while you read (about 1 minute)</span><audio controls preload="none" src="audio/p1-reading.mp3"></audio></div>
+  <div class="text" id="reading">
+    Last Friday, Mia <mark data-d="got: past of get (irregular)">got</mark> a surprise. Her brother Tom <mark data-d="called: past of call (regular)">called</mark> her and <mark data-d="said: past of say (irregular)">said</mark>, "Pack your bag! We're going on a trip." Mia <mark data-d="didn't know: negative = didn't + base verb">didn't know</mark> where they were going. On Saturday morning, they <mark data-d="took: past of take (irregular)">took</mark> a train to the coast. The trip <mark data-d="was: past of be">was</mark> two hours long, and Mia <mark data-d="slept: past of sleep (irregular)">slept</mark> for most of it. When they <mark data-d="arrived: past of arrive (regular, + d)">arrived</mark>, the weather was sunny and warm. They <mark data-d="walked: past of walk (regular)">walked</mark> on the beach, <mark data-d="ate: past of eat (irregular)">ate</mark> fresh fish for lunch and <mark data-d="visited: past of visit (regular)">visited</mark> an old castle. In the evening, Tom took her to a small restaurant. There was live music, and they <mark data-d="danced: past of dance (regular, + d)">danced</mark> for an hour. On Sunday, they <mark data-d="didn't wake up: negative = didn't + base verb">didn't wake up</mark> early. They had a big breakfast and <mark data-d="bought: past of buy (irregular)">bought</mark> some gifts for their parents. Mia loved the weekend. "Thank you, Tom," she said. "It was the best surprise ever!"
+  </div>
+  <p class="hint" id="defbox">Highlighted words: tap one to see the base verb and the rule.</p>
+  <div class="ex" data-ex="rA"><div class="exh"><b>A</b>True or false?</div><div id="tfbox"></div></div>
+  <div class="ex"><div class="exh"><b>B</b>Answer in full sentences. Then compare with the model.</div><div id="rqbox"></div></div>
+  <div class="ex"><div class="exh"><b>C</b>Verb hunt: find 5 regular and 5 irregular past verbs in the text and write them here.</div>
+    <textarea data-k="hunt" style="min-height:90px" aria-label="Verb hunt" placeholder="Regular: called, …&#10;Irregular: got, …"></textarea>
+    <div class="tools"><button class="btn sec" data-m="hunt">Model answer</button></div><div class="model" id="mhunt">Regular: called, arrived, walked, visited, danced, loved. Irregular: got, said, took, slept, ate, had, bought (and was/were).</div></div>
+  <details><summary>Teacher notes</summary><p>First reading: with the audio, no stopping. Second: she reads aloud one paragraph. Ask WHY for 'didn't know' and 'didn't wake up' (didn't + base verb). Note: the text is an original A2 text written for this lesson in the style of graded readers. If you want a real BBC Learning English text, paste it and I can build the same activities and audio around it.</p></details>
+</section>
+
+<section id="s4">
+  <div class="tab"><b>4</b><span>Practice</span><em>12 min</em></div>
+  <h2>Practice time</h2>
+  <div class="ex" data-ex="pA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="mcbox"></div></div>
+  <div class="ex" data-ex="pB"><div class="exh"><b>B</b>Complete the sentences with the Past Simple.</div><div id="gapbox"></div></div>
+  <div class="ex" data-ex="pC"><div class="exh"><b>C</b>Match the base verb with its past form.</div><div id="matchbox"></div></div>
+  <div class="ex" data-ex="pD"><div class="exh"><b>D</b>Which sound does <i>-ed</i> make?</div><div id="edbox"></div></div>
+  <div class="ex" data-ex="pE"><div class="exh"><b>E</b>Dictation: listen and write what you hear.</div>
+    <div class="audio"><span class="n">🎧 5</span><span class="t">Four sentences, each read twice</span><audio controls preload="none" src="audio/p6-dictation.mp3"></audio></div><div id="dictbox"></div></div>
+  <details><summary>Teacher notes</summary><p>Do A and B in class, C and D as a quick game, E only if there is time. Anything unfinished is homework.</p></details>
+</section>
+
+<section id="s5">
+  <div class="tab"><b>5</b><span>Conversation</span><em>15 min</em></div>
+  <h2>Let's talk about the past</h2>
+  <h3>Part 1 · Ask and answer</h3>
+  <p>Ask your teacher the questions. Then answer them yourself. Use full sentences.</p>
+  <div class="grid g3">
+    <div class="station c1"><h3>Yesterday</h3><ol><li>What time did you wake up?</li><li>What did you eat for breakfast?</li><li>Did you work or study?</li><li>What did you do in the evening?</li></ol></div>
+    <div class="station c2"><h3>Last weekend</h3><ol><li>Where did you go?</li><li>Who did you meet?</li><li>Did you watch a movie?</li><li>How was it? (It was…)</li></ol></div>
+    <div class="station c3"><h3>Your life</h3><ol><li>Where did you live when you were ten?</li><li>What did you study last year?</li><li>When did you start learning English?</li><li>What did you do on your last vacation?</li></ol></div>
+  </div>
+  <div class="box bluet"><b>Question words + did:</b> What <b>did</b> you…? · Where <b>did</b> you…? · Who <b>did</b> you…? · When <b>did</b> you…? · How <b>did</b> you…? (<i>did</i> + <b>base verb</b>)</div>
+  <h3>Part 2 · Listen to a model</h3>
+  <div class="audio"><span class="n">🎧 6</span><span class="t">Amy asks Ben about his weekend</span><audio controls preload="none" src="audio/p5-dialogue.mp3"></audio></div>
+  <div class="ex" data-ex="lA"><div class="exh"><b>L</b>After listening, choose the correct answer.</div><div id="lbox"></div></div>
+  <details><summary>Show the script</summary><p><b>Amy:</b> Hi Ben! Did you have a good weekend?<br><b>Ben:</b> Yes, I did. I went to the beach with my family.<br><b>Amy:</b> Nice! What did you do there?<br><b>Ben:</b> We swam, played volleyball and ate ice cream. Then we watched the sunset.<br><b>Amy:</b> Did you cook dinner?<br><b>Ben:</b> No, we didn't. We ate at a restaurant. It was delicious!<br><b>Amy:</b> How did you get home?<br><b>Ben:</b> We took a bus. We got home at ten.</p></details>
+  <h3>Part 3 · Two activities</h3>
+  <div class="role"><h3>Two truths and a lie</h3>
+    <p>Say <b>three sentences</b> about your last vacation or weekend: <b>two true</b> and <b>one false</b>. Your teacher asks questions with <b>did</b> and guesses the lie.</p>
+    <div class="box yelt"><b>Example:</b> "I went to the beach. I ate seafood. I met a famous singer." → "Did you talk to the singer?" "What did you eat?"</div></div>
+  <div class="role" style="margin-top:12px"><h3>What happened? Photo stories</h3>
+    <p>Choose a photo. Tell a short story: <b>who</b> was there, <b>what</b> they did, <b>what</b> happened. Use <b>5 past verbs</b>.</p>
+    <div class="pgrid4">
+      <figure class="ph2"><b>1</b><img src="img/photos/party.jpg" alt="A birthday cake with candles" loading="lazy"></figure>
+      <figure class="ph2"><b>2</b><img src="img/photos/hamburger.jpg" alt="A hamburger" loading="lazy"></figure>
+      <figure class="ph2"><b>3</b><img src="img/photos/waterfall.jpg" alt="A waterfall in a forest" loading="lazy"></figure>
+      <figure class="ph2"><b>4</b><img src="img/photos/dog.jpg" alt="A dog" loading="lazy"></figure>
+    </div>
+    <div class="box bluet"><b>Story frame:</b> "Last Saturday… First, … Then, … After that, … In the end, … It was…"</div></div>
+  <details><summary>Teacher notes</summary><p>Part 1: pair questions, 5 minutes, give feedback on one point. Part 2: listen once, answer, listen with the script. Part 3: do 'two truths and a lie' first, then one photo story. Record the story if she agrees. Typical mistakes to listen for: <i>did + past verb</i> (Did you went), <i>was/were</i> agreement, missing <i>-ed</i> in pronunciation.</p></details>
+</section>
+
+<section id="s6">
+  <div class="tab"><b>6</b><span>Wrap-up</span><em>3 min</em></div>
+  <h2>How did it go?</h2>
+  <div id="rates"></div>
+  <h3>Homework</h3>
+  <p>Write <b>8 sentences</b> about your last weekend. Use at least <b>2 negative</b> sentences and <b>2 questions</b> with <i>did</i> (ask them to a friend). Your draft is saved on this device.</p>
+  <textarea id="hw" aria-label="Homework draft" placeholder="Last weekend I…"></textarea>
+  <div class="tools"><span class="score" id="wc">0 words</span><button class="btn sec" id="copy">Copy text</button></div>
+  <footer>Audio: synthetic voices (Kokoro). Reading text: original, written for this lesson. Photos: Wikimedia Commons, see credits below. Your answers are saved only in this browser.<div id="credits"></div></footer>
+</section>
+</main>
+<script>
+
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const store = { get(k){ try{ return localStorage.getItem('ps:'+k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem('ps:'+k, v) }catch(e){} } };
+const norm = s => (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function mc(id,list){ $(id).innerHTML=list.map((q,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${q[0]}</span><div class="opts ans" data-a="${'abc'[q[2]]}">${q[1].map((o,j)=>`<button data-v="${'abc'[j]}">${'abc'[j]}  ${o}</button>`).join('')}</div></div>`).join('') }
+const fillers=(id,list,w)=>{$(id).innerHTML=list.map((g,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${g[0].replace('_',`<input class="ans" style="width:${w||150}px" data-a="${g[1]}" autocomplete="off">`)}</span></div>`).join('')};
+mc('#tfbox',[["Tom called Mia on Monday.",["True","False"],1],["Mia knew where they were going.",["True","False"],1],["They took a train to the coast.",["True","False"],0],["They danced in the evening.",["True","False"],0],["They woke up early on Sunday.",["True","False"],1]]);
+const RQ=[["What did Mia and Tom do on the beach?","They walked on the beach."],["What did they buy on Sunday?","They bought some gifts for their parents."],["What did Mia say at the end?","\"Thank you, Tom. It was the best surprise ever!\""]];
+$('#rqbox').innerHTML=RQ.map((q,i)=>`<div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">${i+1}</span>${q[0]}</p><textarea style="min-height:56px" data-k="rq${i}" aria-label="Answer ${i+1}"></textarea><div class="tools"><button class="btn sec" data-m="q${i}">Model answer</button></div><div class="model" id="mq${i}">${q[1]}</div></div>`).join('');
+$$('[data-m]').forEach(b=>b.onclick=()=>$('#m'+b.dataset.m).classList.toggle('show'));
+mc('#mcbox',[["Yesterday I _ to the supermarket.",["go","went","goed"],1],["She _ English last year.",["study","studied","studyed"],1],["We _ TV last night.",["didn't watch","don't watched","didn't watched"],0],["_ you see the game?",["Do","Did","Were"],1],["He _ a new phone last week.",["buyed","bought","buy"],1],["They _ happy yesterday.",["was","were","are"],1]]);
+fillers('#gapbox',[["I _ (visit) my aunt last Sunday.","visited"],["She _ (have) pasta for lunch.","had"],["We _ (not / go) to school yesterday.","didn't go|did not go"],["_ you like the movie?","Did"],["He _ (take) the bus to work.","took"],["They _ (play) soccer on Saturday.","played"],["I _ (not / see) Anna last week.","didn't see|did not see"],["Where _ you go on vacation?","did"]]);
+const MT=[["go","went"],["have","had"],["see","saw"],["eat","ate"],["buy","bought"],["take","took"],["come","came"],["write","wrote"]];
+const pasts=MT.map(m=>m[1]).sort();
+$('#matchbox').innerHTML=MT.map((m,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><b>${m[0]}</b></span><select class="ans" data-a="${m[1]}"><option value="">choose…</option>${pasts.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('');
+mc('#edbox',[["worked",["/t/","/d/","/ɪd/"],0],["played",["/t/","/d/","/ɪd/"],1],["wanted",["/t/","/d/","/ɪd/"],2],["watched",["/t/","/d/","/ɪd/"],0],["loved",["/t/","/d/","/ɪd/"],1],["needed",["/t/","/d/","/ɪd/"],2]]);
+const DICT=["I went to the market yesterday.","She didn't watch the movie.","Did you eat breakfast this morning?","We visited my grandmother last Sunday."];
+$('#dictbox').innerHTML=DICT.map((d,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><input class="ans w" data-a="${d}" autocomplete="off"></span></div>`).join('');
+mc('#lbox',[["Where did Ben go?",["To the beach","To the mountains","To the city"],0],["What did they eat there?",["Pizza","Ice cream","Fish"],1],["Where did they eat dinner?",["At home","At a restaurant","At a friend's house"],1],["How did they get home?",["By bus","By car","By train"],0]]);
+$$('#reading mark').forEach(m=>m.addEventListener('click',()=>{$('#defbox').textContent=m.dataset.d}));
+$$('textarea[data-k]').forEach(t=>{t.value=store.get(t.dataset.k)||'';t.addEventListener('input',()=>store.set(t.dataset.k,t.value))});
+// ---------- exercises engine ----------
+function getVal(el){ if(el.classList.contains('opts')){const b=el.querySelector('[aria-pressed=true]');return b?b.dataset.v:''} return el.value }
+function setVal(el,v){ if(el.classList.contains('opts')){ $$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)) } else el.value=v }
+function mark(el,s){ el.classList.remove('good','bad'); if(s) el.classList.add(s) }
+$$('.opts.ans').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mark(g,null)}));
+$$('.ex[data-ex]').forEach(ex=>{
+  const id=ex.dataset.ex, items=$$('.ans',ex);
+  const bar=document.createElement('div'); bar.className='tools';
+  bar.innerHTML='<button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite"></span>';
+  ex.appendChild(bar);
+  const [chk,show,reset]=$$('button',bar), score=$('.score',bar);
+  const ok=el=>{const raw=el.dataset.a, v=getVal(el); if(el.classList.contains('opts')||el.tagName==='SELECT') return norm(raw.split('|')[0])===norm(v); return raw.split('|').map(norm).includes(norm(v))};
+  try{(JSON.parse(store.get(id)||'[]')).forEach((v,i)=>items[i]&&setVal(items[i],v))}catch(e){}
+  const save=()=>store.set(id,JSON.stringify(items.map(getVal)));
+  ex.addEventListener('input',save);ex.addEventListener('change',save);ex.addEventListener('click',e=>{if(e.target.closest('.opts'))save()});
+  items.forEach(el=>el.addEventListener('input',()=>mark(el,null)));
+  chk.onclick=()=>{let n=0;items.forEach(el=>{const r=ok(el);if(r)n++;mark(el,getVal(el)===''?null:(r?'good':'bad'))});score.textContent=`${n} / ${items.length}`+(n===items.length?' 🎉':'')};
+  show.onclick=()=>{items.forEach(el=>{setVal(el,el.dataset.a.split('|')[0]);mark(el,'good')});score.textContent='';save()};
+  reset.onclick=()=>{items.forEach(el=>{setVal(el,'');mark(el,null)});score.textContent='';save()};
+});
+
+// ---------- nav ----------
+const STAGES=[["s1","Warm-up"],["s2","Explanation"],["s3","Reading"],["s4","Practice"],["s5","Conversation"],["s6","Wrap-up"]];
+$('#nav').innerHTML=[['plan','Plan']].concat(STAGES).map(s=>`<a href="#${s[0]}" data-t="${s[0]}">${s[1]}</a>`).join('');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))})},{rootMargin:'-30% 0px -60% 0px'}):null;
+if(io)['plan'].concat(STAGES.map(s=>s[0])).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+// ---------- self rating, homework ----------
+const RATES=["I can use the new vocabulary in my own sentences","I can use the Past Simple correctly","I can pronounce the tricky words","I understood the listening","I can talk about the past"];
+$('#rates').innerHTML=RATES.map((r,i)=>`<div class="range"><span>${r}</span><input type="range" min="1" max="5" value="${store.get('rate'+i)||3}" data-r="${i}" aria-label="${r}"><b id="rv${i}">${store.get('rate'+i)||3}/5</b></div>`).join('');
+$$('[data-r]').forEach(r=>r.addEventListener('input',()=>{$('#rv'+r.dataset.r).textContent=r.value+'/5';store.set('rate'+r.dataset.r,r.value)}));
+const hw=$('#hw'),wc=$('#wc');hw.value=store.get('hw')||'';const count=()=>{wc.textContent=(hw.value.trim()?hw.value.trim().split(/\s+/).length:0)+' words'};count();
+hw.addEventListener('input',()=>{store.set('hw',hw.value);count()});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(hw.value);e.target.textContent='Copied ✓'}catch(_){hw.select()}setTimeout(()=>e.target.textContent='Copy text',1500)};
+// one audio at a time
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
+// photo credits
+const CREDITS=[{"what": "Hamburger", "title": "File:Hamburger - 1.jpg", "artist": "Helen Penjam", "license": "CC BY 2.0"}, {"what": "Dog", "title": "File:Dog portrait Budapest.jpg", "artist": "CONTRERAS Roberto", "license": "CC BY 4.0"}, {"what": "Party", "title": "File:Birthday cake with 6 candles.JPG", "artist": "Editor:Rlevente Original author:Ardfern", "license": "CC BY-SA 4.0"}, {"what": "Waterfall", "title": "File:Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0"}];
+$('#credits').innerHTML='<p>'+CREDITS.map(x=>`${x.what}: “${x.title.replace(/^File:/,'').replace(/\.\w+$/,'')}” by ${x.artist||'unknown'} (${x.license})`).join(' · ')+'</p>';
+</script>
+
+</body>
+</html>
