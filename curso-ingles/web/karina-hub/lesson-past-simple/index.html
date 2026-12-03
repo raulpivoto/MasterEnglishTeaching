@@ -129,14 +129,44 @@ footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var
 
 .pgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 @media(max-width:700px){.pgrid4{grid-template-columns:repeat(2,1fr)}}
+
+.cover{position:relative;border-radius:22px;overflow:hidden;margin:10px 0 16px;min-height:330px;display:flex;align-items:flex-end;background:var(--navy)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,23,55,.0) 20%,rgba(0,23,55,.55) 60%,rgba(0,23,55,.92))}
+.cover .in{position:relative;z-index:2;padding:28px 30px;color:#fff;width:100%}
+.cover .brand{color:#FFE7A0}
+.cover .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cover h1{color:#fff;font-size:clamp(32px,6.5vw,54px);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cover .sub{color:#E8EEF8;margin:6px 0 0;font-size:18px}
+.cover .tile{box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cover .verbs{position:absolute;z-index:2;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.cover .verbs span{background:rgba(255,255,255,.92);color:var(--navy);font:700 15px var(--body);border-radius:999px;padding:3px 13px}
+.cover .verbs span:nth-child(odd){background:var(--yel)}
+@media(max-width:640px){.cover .verbs{display:none}.cover .in{padding:22px 18px}}
+.cover .when{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cover .when span{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:640px){.strip{grid-template-columns:1fr}}
+.strip figure,.wide{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.strip img,.wide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.wide img{aspect-ratio:21/8}
+.strip figcaption,.wide figcaption{padding:7px 12px;font-size:14px;color:var(--text)}
+.strip figcaption b,.wide figcaption b{color:var(--navy)}
 </style>
 </head>
 <body>
 <p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
 
 <main>
-<div class="brand">The English Skyrocket · Lesson · Level A2</div>
-<div class="hero"><div class="tile">A2<small>LEVEL</small></div><div><h1>Past Simple: What Did You Do?</h1><p class="sub">Talk and read about finished actions: yesterday, last weekend, last year</p></div></div>
+<header class="cover">
+  <img src="img/photos/cover.jpg" alt="A tropical beach with white sand, clear water and a driftwood tree">
+  <div class="verbs" aria-hidden="true"><span>went</span><span>ate</span><span>played</span><span>saw</span><span>visited</span><span>took</span></div>
+  <div class="in">
+    <div class="brand">The English Skyrocket · Lesson · Level A2</div>
+    <div class="row"><div class="tile">A2<small>LEVEL</small></div><div><h1>Past Simple: What Did You Do?</h1><p class="sub">Talk and read about finished actions: yesterday, last weekend, last year</p></div></div>
+    <div class="when" aria-hidden="true"><span>🕘 yesterday</span><span>📅 last weekend</span><span>✈️ last year</span><span>🎂 two days ago</span></div>
+  </div>
+</header>
 <div class="bar" role="navigation" aria-label="Lesson sections"><nav id="nav"></nav></div>
 
 <section id="plan">
@@ -157,6 +187,7 @@ footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var
   <div class="tab"><b>1</b><span>Warm-up</span><em>5 min</em></div>
   <h2>Talk about the past</h2>
   <div class="audio"><span class="n">🎧 1</span><span class="t">Five questions</span><audio controls preload="none" src="audio/p2-warmup.mp3"></audio></div>
+  <figure class="wide"><img src="img/photos/breakfast.jpg" alt="A breakfast table with pancakes, hot chocolate and orange juice" loading="lazy"><figcaption><b>Look and talk:</b> What did you eat for breakfast yesterday?</figcaption></figure>
   <div class="grid g2">
     <div class="card c1"><b>1</b> What did you do yesterday?<br><b>2</b> Where did you go last weekend?<br><b>3</b> What did you eat for dinner last night?</div>
     <div class="card c2"><b>4</b> Did you watch a movie or a series last week?<br><b>5</b> What did you do on your last birthday?</div>
@@ -208,6 +239,11 @@ footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var
   <h2>Mia's Surprise Weekend</h2>
   <div class="steps"><b class="t">What to do</b><ol><li>Read the text once while you listen to the audio.</li><li>Read it again alone. Tap the highlighted past verbs.</li><li>Do the Reading check.</li></ol></div>
   <div class="audio"><span class="n">🎧 4</span><span class="t">Listen while you read (about 1 minute)</span><audio controls preload="none" src="audio/p1-reading.mp3"></audio></div>
+  <div class="strip">
+    <figure><img src="img/photos/train.jpg" alt="A blue train running along the sea" loading="lazy"><figcaption><b>Saturday:</b> they <i>took</i> a train to the coast.</figcaption></figure>
+    <figure><img src="img/photos/beach.jpg" alt="People walking and swimming on a beach" loading="lazy"><figcaption><b>Afternoon:</b> they <i>walked</i> on the beach.</figcaption></figure>
+    <figure><img src="img/photos/castle.jpg" alt="Red brick castle ruins against a blue sky" loading="lazy"><figcaption><b>Later:</b> they <i>visited</i> an old castle.</figcaption></figure>
+  </div>
   <div class="text" id="reading">
     Last Friday, Mia <mark data-d="got: past of get (irregular)">got</mark> a surprise. Her brother Tom <mark data-d="called: past of call (regular)">called</mark> her and <mark data-d="said: past of say (irregular)">said</mark>, "Pack your bag! We're going on a trip." Mia <mark data-d="didn't know: negative = didn't + base verb">didn't know</mark> where they were going. On Saturday morning, they <mark data-d="took: past of take (irregular)">took</mark> a train to the coast. The trip <mark data-d="was: past of be">was</mark> two hours long, and Mia <mark data-d="slept: past of sleep (irregular)">slept</mark> for most of it. When they <mark data-d="arrived: past of arrive (regular, + d)">arrived</mark>, the weather was sunny and warm. They <mark data-d="walked: past of walk (regular)">walked</mark> on the beach, <mark data-d="ate: past of eat (irregular)">ate</mark> fresh fish for lunch and <mark data-d="visited: past of visit (regular)">visited</mark> an old castle. In the evening, Tom took her to a small restaurant. There was live music, and they <mark data-d="danced: past of dance (regular, + d)">danced</mark> for an hour. On Sunday, they <mark data-d="didn't wake up: negative = didn't + base verb">didn't wake up</mark> early. They had a big breakfast and <mark data-d="bought: past of buy (irregular)">bought</mark> some gifts for their parents. Mia loved the weekend. "Thank you, Tom," she said. "It was the best surprise ever!"
   </div>
@@ -337,7 +373,7 @@ $('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(hw.value);e
 // one audio at a time
 document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
 // photo credits
-const CREDITS=[{"what": "Hamburger", "title": "File:Hamburger - 1.jpg", "artist": "Helen Penjam", "license": "CC BY 2.0"}, {"what": "Dog", "title": "File:Dog portrait Budapest.jpg", "artist": "CONTRERAS Roberto", "license": "CC BY 4.0"}, {"what": "Party", "title": "File:Birthday cake with 6 candles.JPG", "artist": "Editor:Rlevente Original author:Ardfern", "license": "CC BY-SA 4.0"}, {"what": "Waterfall", "title": "File:Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0"}];
+const CREDITS=[{"what":"Cover","title":"File:Havelock Island, Sandy lagoon, Andaman Islands.jpg","artist":"Vyacheslav Argenberg","license":"CC BY 4.0"},{"what":"Train","title":"File:GWR Class 43 HST Dawlish.jpg","artist":"Kabelleger / David Gubler","license":"CC BY-SA 4.0"},{"what":"Beach","title":"File:Viking Bay and Louisa Bay in Broadstairs Kent England.jpg","artist":"Acabashi","license":"CC BY-SA 4.0"},{"what":"Castle","title":"File:Dunbar Castle Ruins - geograph.org.uk - 6565055.jpg","artist":"Jennifer Petrie","license":"CC BY-SA 2.0"},{"what":"Breakfast","title":"File:Breakfast table with pancakes (Unsplash).jpg","artist":"Anthony Delanoix","license":"CC0"},{"what": "Hamburger", "title": "File:Hamburger - 1.jpg", "artist": "Helen Penjam", "license": "CC BY 2.0"}, {"what": "Dog", "title": "File:Dog portrait Budapest.jpg", "artist": "CONTRERAS Roberto", "license": "CC BY 4.0"}, {"what": "Party", "title": "File:Birthday cake with 6 candles.JPG", "artist": "Editor:Rlevente Original author:Ardfern", "license": "CC BY-SA 4.0"}, {"what": "Waterfall", "title": "File:Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0"}];
 $('#credits').innerHTML='<p>'+CREDITS.map(x=>`${x.what}: “${x.title.replace(/^File:/,'').replace(/\.\w+$/,'')}” by ${x.artist||'unknown'} (${x.license})`).join(' · ')+'</p>';
 </script>
 
