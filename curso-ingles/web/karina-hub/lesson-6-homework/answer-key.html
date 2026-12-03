@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karina · Lesson 6 Homework</title>
+
+<style>
+/* Layout: a printed-workbook feel. White page, navy ink, yellow tabs; one sticky lesson bar; cards for activities. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--blue:#7CC4FF;--bluet:#E6F3FF;--mint:#7EE0B8;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--red:#D64538;--redt:#FDE8E5;--green:#1B7F5C;--text:#0B1B33;--amber:#B45309;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+main{max-width:900px;margin:0 auto;padding-inline:18px;padding-bottom:80px}
+img{display:block}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding-top:24px}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:8px 18px;text-align:center;font:700 44px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.sub{color:var(--grey);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#fffffff2;border-bottom:1px solid var(--line);margin-inline:-18px;padding:8px 18px}
+.prog{flex:1 1 160px;height:12px;background:var(--line);border-radius:999px;overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.donebox{display:flex;gap:10px;align-items:center;background:var(--mintt);border:1px solid #BFE9D6;border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:700}
+.donebox input{width:22px;height:22px;accent-color:var(--navy)}
+.steps{background:var(--bluet);border:1px solid #B7D9F5;border-radius:14px;padding:12px 16px;margin:10px 0}
+.steps ol{margin:6px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.steps b.t{display:inline-block;background:var(--navy);color:var(--yel);border-radius:999px;padding:0 10px;font-size:13px;margin-right:6px}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 20px var(--head);background:var(--navy);color:var(--yel);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.now{font-size:14px;color:var(--grey);flex:1 1 200px;min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:6px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+nav a.on{background:var(--yel);border-color:var(--yel)}
+section{padding-top:36px}
+.tab{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab b{background:var(--navy);color:var(--yel);border-radius:6px;min-width:28px;text-align:center;font-size:14px;padding:2px 6px}
+.tab span{background:var(--yel);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 14px}
+.tab em{font-style:normal;font-size:13px;color:var(--grey);margin-left:4px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:24px 0 8px}
+p{margin:.4em 0}
+.hint{color:var(--grey);font-size:15px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}
+.yelt{background:var(--yelt);border-color:#F2D869}.bluet{background:var(--bluet);border-color:#B7D9F5}.mintt{background:var(--mintt);border-color:#BFE9D6}.lilt{background:var(--lil);border-color:#D8CEF7}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.c1{background:var(--yelt)}.c2{background:var(--bluet)}.c3{background:var(--mintt)}.c4{background:var(--lil)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.audio .n{background:var(--yel);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.audio .t{font-weight:700;font-size:15px;flex:1 1 160px;min-width:0}
+.audio audio{flex:1 1 260px;min-width:200px;height:38px}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo.wide img{aspect-ratio:21/9}
+.photo figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.flash{perspective:900px;cursor:pointer;min-height:132px}
+.flash .in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .in{transform:rotateY(180deg)}
+.flash .a,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash .a{background:var(--bluet);align-items:center;text-align:center;font:700 22px var(--head);color:var(--navy)}
+.flash .a small{font:600 12px var(--body);color:var(--grey);display:block;margin-top:4px}
+.flash .b{background:var(--yelt);transform:rotateY(180deg);font-size:14px;line-height:1.35;overflow:auto}
+.flash .b i{color:var(--grey)}
+.flash .b u{text-decoration:none;color:var(--amber);font-weight:700}
+.ex{margin:20px 0 8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.exh{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:6px}
+.exh b{flex:none;background:var(--navy);color:var(--yel);border-radius:7px;width:30px;height:30px;text-align:center;line-height:30px;font-family:var(--head);font-size:18px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bluet);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.item .q{flex:1 1 240px;min-width:0}
+input.ans,select.ans,textarea,input.free{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--text);min-width:0;max-width:100%}
+input.ans{width:min(100%,300px)}
+input.ans.w{width:min(100%,520px)}
+select.ans{padding:5px 6px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.flash:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer;color:var(--text)}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.good{border-color:var(--mint)!important;background:var(--mintt)!important}
+.bad{border-color:#E5574B!important;background:var(--redt)!important}
+.opts.good,.opts.bad{background:none!important;border:0!important}
+.opts.good button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.opts.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.btn{font:700 15px var(--body);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--yel);color:var(--navy)}
+.btn.sec{background:var(--panel);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--navy)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;background:var(--yelt);border:1px solid #F2D869;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:6px}
+.model{display:none;background:var(--mintt);border:1px solid #BFE9D6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.model.show{display:block}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.7}
+.text{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.75}
+.text mark{background:var(--yelt);border-bottom:2px solid var(--yel);border-radius:3px;padding:0 2px;cursor:help;color:inherit}
+.wrong{text-decoration:line-through;color:var(--grey)}
+.ok{color:var(--green);font-weight:700}
+.chip{display:inline-block;background:var(--bluet);border:1px solid #B7D9F5;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.say{cursor:pointer;border:0;background:none;font-size:15px;padding:0 4px;color:var(--grey)}
+.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.range span{flex:1 1 220px}
+.range input{accent-color:var(--navy);flex:1 1 140px}
+.pic{display:flex;flex-direction:column;gap:6px}
+.pic .photo img{aspect-ratio:4/3}
+.pic b{font-family:var(--head);font-size:19px;color:var(--navy)}
+.pic input{width:100%}
+.mat{display:flex;flex-direction:column;gap:6px}
+.mat .ico{aspect-ratio:4/3;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;color:var(--grey)}
+.mat b{font-family:var(--head);font-size:19px;color:var(--navy)}
+footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}html{scroll-behavior:auto}}
+</style>
+<style type="text/css">
+.bar,.donebox,.tools,.say,.audio audio,#rep,#repmsg,#nm,#repbox,.steps,#defbox{display:none!important}
+.audio{background:#fff!important;color:#001737!important;border:1px dashed #9AA7BD;padding:4px 10px!important;margin:6px 0!important}
+.audio .t:after{content:" (audio in the lesson)";font-weight:400;color:#5B6B82}
+.banner{background:#001737;color:#FFCD04;border-radius:12px;padding:12px 18px;margin:12px 0;font:700 20px 'Arial Narrow',Arial,sans-serif;letter-spacing:.08em}
+.banner small{display:block;color:#fff;font:400 13px Calibri,Arial,sans-serif;letter-spacing:0;margin-top:2px}
+.model{display:none!important}
+textarea{border:2px solid #7EE0B8!important;background:#E2F7EE!important;min-height:0!important}
+.opts button[aria-pressed=false]{opacity:.35}
+</style></head>
+<body>
+<p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
+
+<main>
+<div class="brand">The English Skyrocket · Homework · Lesson 6 · Level B2</div>
+<div class="hero"><div class="tile">60<small>MINUTES</small></div><div><h1>Karina's Homework: Lesson 6</h1><p class="sub">Used to, be used to, get used to · to vs for · new words · pronunciation</p></div></div><div class="banner">ANSWER KEY · Homework Lesson 6<small>All exercises completed with the correct answers, plus model answers for the open questions. <a href="index.html" style="color:#FFCD04">Open the homework</a></small></div>
+
+<div class="bar" role="region" aria-label="Your progress">
+  <div class="row"><span class="clock" id="pct">0%</span><div class="prog" aria-hidden="true"><i id="progfill" style="width: 0%;"></i></div><span class="now" id="now">0 of 8 parts finished</span></div>
+  
+</div>
+
+<section id="plan">
+  <div class="tab"><b>i</b><span>How to do this homework</span></div>
+  <h2>Start here</h2>
+  <ol class="steps" style="padding-left:40px">
+    <li>Use <b>headphones</b> and sit somewhere quiet. Work through the parts <b>in order</b>.</li>
+    <li>Each part starts with a blue box that tells you <b>exactly what to do</b>, step by step.</li>
+    <li>Try every exercise <b>before</b> pressing <b>Show answers</b>. Press <b>Check</b>, fix the red answers, and check again.</li>
+    <li>Tap the <b>🔊</b> buttons and the <b>🎧 audio players</b> as often as you like. Listening again is part of the work.</li>
+    <li>When a part is finished, tick <b>"I finished this part"</b>. Your answers are saved on this device, so you can stop and come back.</li>
+    <li>At the end, press <b>Copy my report</b> and send it to your teacher.</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>What you do</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>1 Warm-up</td><td>Two questions about your childhood</td><td>5 min</td></tr>
+      <tr><td>2 Vocabulary</td><td>Pictures, flashcards, word families, matching</td><td>10 min</td></tr>
+      <tr><td>3 Used to</td><td><i>used to</i>, <i>be used to</i>, <i>get used to</i>: rules and practice</td><td>15 min</td></tr>
+      <tr><td>4 To / For</td><td>When to use <i>to</i> and when to use <i>for</i></td><td>8 min</td></tr>
+      <tr><td>5 Sounds</td><td>"used to" and tricky words, dictation</td><td>7 min</td></tr>
+      <tr><td>6 Listen &amp; read</td><td>A short story about a grandmother's kitchen</td><td>7 min</td></tr>
+      <tr><td>7 Speaking</td><td>Record a short voice message</td><td>5 min</td></tr>
+      <tr><td>8 Writing</td><td>Write your paragraph and send your report</td><td>8 min</td></tr>
+    </tbody></table></div>
+  <p class="hint">Total: about 60 minutes. You can split it into two days.</p>
+</section>
+
+<section id="s1">
+  <div class="tab"><b>1</b><span>Warm-up</span><em>about 5 min</em></div>
+  <h2>When I was a kid…</h2>
+  <div class="steps"><b class="t">What to do · about 5 min</b><ol><li>Listen to the audio and read the two questions.</li><li>Say your answers <b>out loud</b>, in 3 or 4 sentences each.</li><li>Write your answer to question 1 in the box (2 or 3 sentences). Use <b>used to</b>: <i>I used to listen to…</i></li></ol></div>
+  <figure class="photo wide"><img src="img/photos/waterfall.jpg" alt="A waterfall in a forest" loading="lazy"><figcaption>Where did you use to go on holiday?</figcaption></figure>
+  <div class="audio"><span class="n">🎧 1</span><span class="t">Two warm-up questions</span><audio controls="" preload="none" src="audio/b1-warmup.mp3"></audio></div>
+  <div class="grid g2">
+    <div class="card c1"><b>1</b> What did you <b>use to</b> listen to when you were a kid or a teenager?</div>
+    <div class="card c2"><b>2</b> What did you <b>use to</b> eat with your family on Sundays?</div>
+  </div>
+  <textarea data-k="warm" style="min-height:96px;margin-top:10px" aria-label="Warm-up answer" placeholder="When I was a kid, I used to…">When I was a teenager, I used to listen to rock music, and I used to dance in my room every afternoon.</textarea>
+  
+</section>
+
+<section id="s2">
+  <div class="tab"><b>2</b><span>Vocabulary</span><em>about 10 min</em></div>
+  <h2>Words from Lesson 6</h2>
+  <div class="steps"><b class="t">What to do · about 10 min</b><ol><li>Press play on audio 2 and <b>repeat</b> each word.</li><li>Do <b>exercise A</b>: look at each picture and type the English word.</li><li>Flip the <b>flashcards</b>. Before you flip, say a sentence with the word.</li><li>Do <b>B</b> (word families) and <b>C</b> (matching). Check, fix the red ones, check again.</li></ol></div>
+  <div class="audio"><span class="n">🎧 2</span><span class="t">The words: listen and repeat</span><audio controls="" preload="none" src="audio/b2-words.mp3"></audio></div>
+  <div class="ex" data-ex="vP"><div class="exh"><b>A</b>What is it? Write the English word.</div><div class="grid g3" id="picbox"><div class="pic"><figure class="photo"><img src="img/photos/waterfall.jpg" alt="Picture 1" loading="lazy" onerror="this.parentNode.innerHTML='&lt;div style=&quot;aspect-ratio:4/3;display:grid;place-items:center;color:#5B6B82&quot;&gt;no photo&lt;/div&gt;'"></figure><b>1</b><input class="ans good" data-a="waterfall" autocomplete="off" placeholder="English word" value="waterfall"></div><div class="pic"><figure class="photo"><img src="img/photos/boot.jpg" alt="Picture 2" loading="lazy" onerror="this.parentNode.innerHTML='&lt;div style=&quot;aspect-ratio:4/3;display:grid;place-items:center;color:#5B6B82&quot;&gt;no photo&lt;/div&gt;'"></figure><b>2</b><input class="ans good" data-a="boot|boots" autocomplete="off" placeholder="English word" value="boot"></div><div class="pic"><figure class="photo"><img src="img/photos/sunny.jpg" alt="Picture 3" loading="lazy" onerror="this.parentNode.innerHTML='&lt;div style=&quot;aspect-ratio:4/3;display:grid;place-items:center;color:#5B6B82&quot;&gt;no photo&lt;/div&gt;'"></figure><b>3</b><input class="ans good" data-a="sunny|sun" autocomplete="off" placeholder="English word" value="sunny"></div><div class="pic"><figure class="photo"><img src="img/photos/sleepy.jpg" alt="Picture 4" loading="lazy" onerror="this.parentNode.innerHTML='&lt;div style=&quot;aspect-ratio:4/3;display:grid;place-items:center;color:#5B6B82&quot;&gt;no photo&lt;/div&gt;'"></figure><b>4</b><input class="ans good" data-a="sleepy|sleeping|asleep" autocomplete="off" placeholder="English word" value="sleepy"></div><div class="pic"><figure class="photo"><img src="img/photos/lasagna.jpg" alt="Picture 5" loading="lazy" onerror="this.parentNode.innerHTML='&lt;div style=&quot;aspect-ratio:4/3;display:grid;place-items:center;color:#5B6B82&quot;&gt;no photo&lt;/div&gt;'"></figure><b>5</b><input class="ans good" data-a="tasty|delicious|lasagna|lasagne" autocomplete="off" placeholder="English word" value="tasty"></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">5 / 5 🎉</span></div></div>
+  <h3>Flashcards <span class="hint">(tap to flip)</span></h3>
+  <div class="tbl"><table><thead><tr><th>Word</th><th>Meaning</th><th>Example</th><th>PT</th></tr></thead><tbody><tr><td><b>tasty</b> <span class="hint">(adj.)</span></td><td>having a good flavour</td><td><i>This soup is really tasty.</i></td><td>gostoso</td></tr><tr><td><b>taste</b> <span class="hint">(verb / noun)</span></td><td>to have a flavour; the flavour itself</td><td><i>It tastes like lemon.</i></td><td>ter gosto, sabor</td></tr><tr><td><b>sleepy</b> <span class="hint">(adj.)</span></td><td>feeling that you want to sleep</td><td><i>I feel sleepy after lunch.</i></td><td>sonolento</td></tr><tr><td><b>sunny</b> <span class="hint">(adj.)</span></td><td>with a lot of sun</td><td><i>It's a sunny day.</i></td><td>ensolarado</td></tr><tr><td><b>actually</b> <span class="hint">(adv.)</span></td><td>in fact; really</td><td><i>Actually, I prefer tea.</i></td><td>na verdade (não 'atualmente')</td></tr><tr><td><b>obviously</b> <span class="hint">(adv.)</span></td><td>in a way that is easy to see</td><td><i>Obviously, she was tired.</i></td><td>obviamente</td></tr><tr><td><b>clean conscience</b> <span class="hint">(noun)</span></td><td>the feeling that you have done nothing wrong</td><td><i>I sleep well with a clean conscience.</i></td><td>consciência limpa</td></tr><tr><td><b>without any guilt</b> <span class="hint">(phrase)</span></td><td>feeling no shame about something you did</td><td><i>I ate dessert without any guilt.</i></td><td>sem culpa nenhuma</td></tr><tr><td><b>relieved</b> <span class="hint">(adj.)</span></td><td>happy because a worry has gone</td><td><i>I was relieved when I passed.</i></td><td>aliviado</td></tr><tr><td><b>waterfall</b> <span class="hint">(noun)</span></td><td>water falling from a high place</td><td><i>We walked to the waterfall.</i></td><td>cachoeira</td></tr><tr><td><b>depressed</b> <span class="hint">(adj.)</span></td><td>very sad for a long time, without energy</td><td><i>He felt depressed all winter.</i></td><td>deprimido</td></tr><tr><td><b>boot</b> <span class="hint">(noun)</span></td><td>a shoe that covers the ankle</td><td><i>These boots are waterproof.</i></td><td>bota</td></tr><tr><td><b>flaws</b> <span class="hint">(noun)</span></td><td>small faults or weaknesses</td><td><i>Nobody is without flaws.</i></td><td>defeitos, falhas</td></tr><tr><td><b>grandmother / grandma / granny</b> <span class="hint">(noun)</span></td><td>the mother of your mother or father</td><td><i>Granny makes the best cakes.</i></td><td>avó, vovó</td></tr><tr><td><b>yours</b> <span class="hint">(pron.)</span></td><td>belonging to you</td><td><i>Is this pen yours?</i></td><td>o seu, a sua</td></tr></tbody></table></div>
+  <div class="box yelt"><b>False friend:</b> <i>actually</i> means "in fact" or "really", <b>not</b> "atualmente". For "atualmente", say <i>currently</i> or <i>at the moment</i>.</div>
+  <div class="ex" data-ex="vB"><div class="exh"><b>B</b>Word families: write the correct form of the word in brackets.</div><div id="famBox"><div class="item"><span class="no">1</span><span class="q">This pasta is really <input class="ans good" style="width:150px" data-a="tasty" autocomplete="off" value="tasty"> . (taste)</span></div><div class="item"><span class="no">2</span><span class="q">I always feel <input class="ans good" style="width:150px" data-a="sleepy" autocomplete="off" value="sleepy"> after a big lunch. (sleep)</span></div><div class="item"><span class="no">3</span><span class="q">Take your sunglasses. It's a very <input class="ans good" style="width:150px" data-a="sunny" autocomplete="off" value="sunny"> day. (sun)</span></div><div class="item"><span class="no">4</span><span class="q">Can I <input class="ans good" style="width:150px" data-a="taste" autocomplete="off" value="taste"> the soup? I want to check the salt.</span></div><div class="item"><span class="no">5</span><span class="q">She was so tired and <input class="ans good" style="width:150px" data-a="sleepy" autocomplete="off" value="sleepy"> that she went to bed at eight. (sleep)</span></div><div class="item"><span class="no">6</span><span class="q">The cake <input class="ans good" style="width:150px" data-a="tastes" autocomplete="off" value="tastes"> like coffee. (taste)</span></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">6 / 6 🎉</span></div></div>
+  <div class="ex" data-ex="vA"><div class="exh"><b>C</b>Match each word with its meaning.</div><div id="matchbox"><div class="item"><span class="no">1</span><span class="q"><b>tasty</b></span><select class="ans good" data-a="having a good flavour"><option value="">choose…</option><option>happy because a worry has gone</option><option selected="">having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">2</span><span class="q"><b>relieved</b></span><select class="ans good" data-a="happy because a worry has gone"><option value="">choose…</option><option selected="">happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">3</span><span class="q"><b>depressed</b></span><select class="ans good" data-a="very sad for a long time, without energy"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option selected="">very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">4</span><span class="q"><b>flaws</b></span><select class="ans good" data-a="small faults or weaknesses"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option selected="">small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">5</span><span class="q"><b>obviously</b></span><select class="ans good" data-a="in a way that is easy to see"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option selected="">in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">6</span><span class="q"><b>actually</b></span><select class="ans good" data-a="in fact; really"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option selected="">in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">7</span><span class="q"><b>clean conscience</b></span><select class="ans good" data-a="the feeling that you have done nothing wrong"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option selected="">the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option>water falling from a high place</option></select></div><div class="item"><span class="no">8</span><span class="q"><b>waterfall</b></span><select class="ans good" data-a="water falling from a high place"><option value="">choose…</option><option>happy because a worry has gone</option><option>having a good flavour</option><option>in a way that is easy to see</option><option>in fact; really</option><option>small faults or weaknesses</option><option>the feeling that you have done nothing wrong</option><option>very sad for a long time, without energy</option><option selected="">water falling from a high place</option></select></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">8 / 8 🎉</span></div></div>
+  
+</section>
+
+<section id="s3">
+  <div class="tab"><b>3</b><span>Grammar</span><em>about 15 min</em></div>
+  <h2>Used to, be used to, get used to</h2>
+  <div class="steps"><b class="t">What to do · about 15 min</b><ol><li>Read the three boxes slowly. Say each example <b>out loud</b>.</li><li>Look at the comparison table. Notice what comes after <b>to</b>: a base verb or an <b>-ing</b> form?</li><li>Do <b>exercise A</b> (choose). Check and fix.</li><li>Do <b>B</b> (write the form) and <b>C</b> (error hunt).</li><li>Do <b>D</b>: answer the conversation questions in writing, then compare with the model.</li></ol></div>
+  <div class="grid g3">
+    <div class="card c1"><b>used to + base verb</b><br><span class="hint">a past habit or state that is not true now</span><br>✔ I <b>used to</b> cook for my grandmother.<br>✘ I <b>didn't use to</b> cook.<br>? <b>Did</b> you <b>use to</b> cook? · What did you <b>use to</b> cook?</div>
+    <div class="card c2"><b>be used to + -ing</b><br><span class="hint">to be accustomed to something (now)</span><br>✔ I <b>am used to</b> sleeping late.<br>✘ I'<b>m not used to</b> sleeping late.<br>? <b>Are</b> you <b>used to</b> sleeping late?</div>
+    <div class="card c3"><b>get used to + -ing</b><br><span class="hint">to become accustomed to something</span><br>✔ I need to <b>get used to</b> waking up earlier.<br>✔ She <b>got used to</b> living abroad.<br>✘ I <b>haven't got used to</b> the cold yet.</div>
+  </div>
+  <div class="tbl" style="margin-top:12px"><table>
+    <thead><tr><th>Form</th><th>Meaning</th><th>After "to"</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>used to</td><td>I did it in the past, but not now</td><td>base verb</td><td>I used to play the guitar.</td></tr>
+      <tr><td>be used to</td><td>It is normal for me now</td><td>-ing</td><td>I'm used to playing every day.</td></tr>
+      <tr><td>get used to</td><td>It is becoming normal</td><td>-ing</td><td>I'm getting used to playing in public.</td></tr>
+    </tbody></table></div>
+  <div class="box bluet"><b>Why -ing?</b> In <i>be used to</i> and <i>get used to</i>, the word <b>to</b> is a preposition, and a preposition is followed by a noun or an <b>-ing</b> form. In <i>used to</i> (past habit), <b>to</b> belongs to the verb, so we use the base form.<br><b>Spelling:</b> in questions and negatives we write <i>use to</i> (without -d): "Did you <b>use to</b> live here?"</div>
+  <div class="ex" data-ex="gA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="mcbox"><div class="item"><span class="no">1</span><span class="q">When I was a kid, I _ play outside every day.</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  used to</button><button data-v="b" aria-pressed="false">b  am used to</button><button data-v="c" aria-pressed="false">c  get used to</button></div></div><div class="item"><span class="no">2</span><span class="q">I'm not _ waking up so early.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  use to</button><button data-v="b" aria-pressed="true">b  used to</button><button data-v="c" aria-pressed="false">c  using to</button></div></div><div class="item"><span class="no">3</span><span class="q">It was hard at first, but she _ living abroad.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  used to live</button><button data-v="b" aria-pressed="true">b  got used to</button><button data-v="c" aria-pressed="false">c  is use to</button></div></div><div class="item"><span class="no">4</span><span class="q">Did you _ walk to school?</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  use to</button><button data-v="b" aria-pressed="false">b  used to</button><button data-v="c" aria-pressed="false">c  get used to</button></div></div><div class="item"><span class="no">5</span><span class="q">I didn't _ like spicy food.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  used to</button><button data-v="b" aria-pressed="true">b  use to</button><button data-v="c" aria-pressed="false">c  get used to</button></div></div><div class="item"><span class="no">6</span><span class="q">We're _ the new schedule. It's getting easier.</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  getting used to</button><button data-v="b" aria-pressed="false">b  used to</button><button data-v="c" aria-pressed="false">c  use to</button></div></div><div class="item"><span class="no">7</span><span class="q">He is used to _ late.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  work</button><button data-v="b" aria-pressed="true">b  working</button><button data-v="c" aria-pressed="false">c  worked</button></div></div><div class="item"><span class="no">8</span><span class="q">She _ have long hair, but now it's short.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  is used to</button><button data-v="b" aria-pressed="true">b  used to</button><button data-v="c" aria-pressed="false">c  gets used to</button></div></div><div class="item"><span class="no">9</span><span class="q">You'll have to get used to _ the new rules.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  follow</button><button data-v="b" aria-pressed="true">b  following</button><button data-v="c" aria-pressed="false">c  followed</button></div></div><div class="item"><span class="no">10</span><span class="q">I _ eating dinner at ten. In my country we eat late.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  used to</button><button data-v="b" aria-pressed="true">b  am used to</button><button data-v="c" aria-pressed="false">c  get use to</button></div></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">10 / 10 🎉</span></div></div>
+  <div class="ex" data-ex="gB"><div class="exh"><b>B</b>Write the correct form (used to, be used to or get used to) with the verb in brackets.</div><div id="formbox"><div class="item"><span class="no">1</span><span class="q">When I was little, I <input class="ans good" style="width:210px" data-a="used to listen" autocomplete="off" value="used to listen"> rock music. (listen)</span></div><div class="item"><span class="no">2</span><span class="q">I'm not <input class="ans good" style="width:210px" data-a="used to sleeping|used to sleep" autocomplete="off" value="used to sleeping"> with the window open. (sleep)</span></div><div class="item"><span class="no">3</span><span class="q">It took a month to <input class="ans good" style="width:210px" data-a="get used to living" autocomplete="off" value="get used to living"> in the new house. (live)</span></div><div class="item"><span class="no">4</span><span class="q">She <input class="ans good" style="width:210px" data-a="didn't use to like" autocomplete="off" value="didn't use to like"> coffee, but now she loves it. (not like)</span></div><div class="item"><span class="no">5</span><span class="q">Are you <input class="ans good" style="width:210px" data-a="used to driving" autocomplete="off" value="used to driving"> on the left? (drive)</span></div><div class="item"><span class="no">6</span><span class="q">I <input class="ans good" style="width:210px" data-a="didn't use to eat" autocomplete="off" value="didn't use to eat"> breakfast. (not eat)</span></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">6 / 6 🎉</span></div></div>
+  <div class="ex" data-ex="gC"><div class="exh"><b>C</b>Error hunt: rewrite each sentence correctly.</div><div id="errbox"><div class="item"><span class="no">1</span><span class="q"><span class="wrong">I used to listening to rock.</span><br><input class="ans w good" data-a="I used to listen to rock." autocomplete="off" placeholder="Write the correct sentence" value="I used to listen to rock."></span></div><div class="item"><span class="no">2</span><span class="q"><span class="wrong">I didn't used to cook.</span><br><input class="ans w good" data-a="I didn't use to cook." autocomplete="off" placeholder="Write the correct sentence" value="I didn't use to cook."></span></div><div class="item"><span class="no">3</span><span class="q"><span class="wrong">I'm not used to wake up early.</span><br><input class="ans w good" data-a="I'm not used to waking up early." autocomplete="off" placeholder="Write the correct sentence" value="I'm not used to waking up early."></span></div><div class="item"><span class="no">4</span><span class="q"><span class="wrong">She got used to live alone.</span><br><input class="ans w good" data-a="She got used to living alone." autocomplete="off" placeholder="Write the correct sentence" value="She got used to living alone."></span></div><div class="item"><span class="no">5</span><span class="q"><span class="wrong">Did you used to play football?</span><br><input class="ans w good" data-a="Did you use to play football?" autocomplete="off" placeholder="Write the correct sentence" value="Did you use to play football?"></span></div><div class="item"><span class="no">6</span><span class="q"><span class="wrong">We are use to the noise.</span><br><input class="ans w good" data-a="We are used to the noise." autocomplete="off" placeholder="Write the correct sentence" value="We are used to the noise."></span></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">6 / 6 🎉</span></div></div>
+  <div class="ex"><div class="exh"><b>D</b>Conversation: answer in full sentences. Then compare with the model.</div><div id="cqbox"><div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">1</span>What did you use to listen to when you were a kid or a teenager?</p><textarea style="min-height:64px" data-k="cq0" aria-label="Answer 1">When I was a teenager, I used to listen to rock music.</textarea><div class="tools"><button class="btn sec" data-m="q0">Model answer</button></div><div class="model" id="mq0">When I was a teenager, I used to listen to rock music.</div></div><div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">2</span>What did you use to eat with your family on Sundays?</p><textarea style="min-height:64px" data-k="cq1" aria-label="Answer 2">On Sundays we used to eat pasta with roasted chicken.</textarea><div class="tools"><button class="btn sec" data-m="q1">Model answer</button></div><div class="model" id="mq1">On Sundays we used to eat pasta with roasted chicken.</div></div><div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">3</span>What did you use to watch when you were a kid?</p><textarea style="min-height:64px" data-k="cq2" aria-label="Answer 3">I used to watch cartoons every afternoon.</textarea><div class="tools"><button class="btn sec" data-m="q2">Model answer</button></div><div class="model" id="mq2">I used to watch cartoons every afternoon.</div></div><div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">4</span>Are you used to waking up early? Why or why not?</p><textarea style="min-height:64px" data-k="cq3" aria-label="Answer 4">Yes, I'm used to waking up early because I work in the morning. / No, I'm not used to it, I prefer to sleep late.</textarea><div class="tools"><button class="btn sec" data-m="q3">Model answer</button></div><div class="model" id="mq3">Yes, I'm used to waking up early because I work in the morning. / No, I'm not used to it, I prefer to sleep late.</div></div><div class="item" style="display:block"><p><span class="no" style="display:inline-block;margin-right:8px">5</span>Is there something you had to get used to?</p><textarea style="min-height:64px" data-k="cq4" aria-label="Answer 5">I had to get used to living in a big city.</textarea><div class="tools"><button class="btn sec" data-m="q4">Model answer</button></div><div class="model" id="mq4">I had to get used to living in a big city.</div></div></div></div>
+  
+</section>
+
+<section id="s4">
+  <div class="tab"><b>4</b><span>To / For</span><em>about 8 min</em></div>
+  <h2>To or for?</h2>
+  <div class="steps"><b class="t">What to do · about 8 min</b><ol><li>Read the two boxes. Say one example from each list.</li><li>Do <b>exercise A</b> (choose to or for). Check and fix.</li><li>Do <b>B</b> (type the word). Check and fix.</li></ol></div>
+  <p>The main difference: <b>to</b> usually connects to a verb or to a direction or person, while <b>for</b> usually connects to a noun and shows benefit, purpose or duration.</p>
+  <div class="grid g2">
+    <div class="card c2"><b>TO</b><br>• <b>destination:</b> I'm going <b>to</b> Paris.<br>• <b>recipient:</b> I gave the book <b>to</b> her.<br>• <b>+ verb (purpose):</b> I came here <b>to</b> help.<br>• <b>time and preferences:</b> It's quarter <b>to</b> two. I prefer tea <b>to</b> coffee.</div>
+    <div class="card c1"><b>FOR</b><br>• <b>benefit:</b> I bought a gift <b>for</b> you. Can you carry this <b>for</b> me?<br>• <b>+ noun (purpose):</b> Let's go out <b>for</b> coffee. I'm studying <b>for</b> the exam.<br>• <b>duration:</b> I have lived here <b>for</b> two years.<br>• <b>thanks:</b> Thank you <b>for</b> your help.</div>
+  </div>
+  <div class="ex" data-ex="tA"><div class="exh"><b>A</b>Choose to or for.</div><div id="tabox"><div class="item"><span class="no">1</span><span class="q">I went _ the supermarket.</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  to</button><button data-v="b" aria-pressed="false">b  for</button></div></div><div class="item"><span class="no">2</span><span class="q">Thank you _ your help.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  to</button><button data-v="b" aria-pressed="true">b  for</button></div></div><div class="item"><span class="no">3</span><span class="q">I called him _ ask about the exam.</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  to</button><button data-v="b" aria-pressed="false">b  for</button></div></div><div class="item"><span class="no">4</span><span class="q">She bought a gift _ her mother.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  to</button><button data-v="b" aria-pressed="true">b  for</button></div></div><div class="item"><span class="no">5</span><span class="q">I have lived here _ two years.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  to</button><button data-v="b" aria-pressed="true">b  for</button></div></div><div class="item"><span class="no">6</span><span class="q">I prefer tea _ coffee.</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  to</button><button data-v="b" aria-pressed="false">b  for</button></div></div><div class="item"><span class="no">7</span><span class="q">Let's go out _ dinner.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  to</button><button data-v="b" aria-pressed="true">b  for</button></div></div><div class="item"><span class="no">8</span><span class="q">Can you carry this _ me?</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  to</button><button data-v="b" aria-pressed="true">b  for</button></div></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">8 / 8 🎉</span></div></div>
+  <div class="ex" data-ex="tB"><div class="exh"><b>B</b>Write to or for.</div><div id="tbbox"><div class="item"><span class="no">1</span><span class="q">I'm studying <input class="ans good" style="width:90px" data-a="for" autocomplete="off" value="for"> the test.</span></div><div class="item"><span class="no">2</span><span class="q">He gave the keys <input class="ans good" style="width:90px" data-a="to" autocomplete="off" value="to"> his sister.</span></div><div class="item"><span class="no">3</span><span class="q">We went to the park <input class="ans good" style="width:90px" data-a="to" autocomplete="off" value="to"> relax.</span></div><div class="item"><span class="no">4</span><span class="q">It's a quarter <input class="ans good" style="width:90px" data-a="to" autocomplete="off" value="to"> five.</span></div><div class="item"><span class="no">5</span><span class="q">I waited <input class="ans good" style="width:90px" data-a="for" autocomplete="off" value="for"> an hour.</span></div><div class="item"><span class="no">6</span><span class="q">She cooked dinner <input class="ans good" style="width:90px" data-a="for" autocomplete="off" value="for"> all of us.</span></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">6 / 6 🎉</span></div></div>
+  
+</section>
+
+<section id="s5">
+  <div class="tab"><b>5</b><span>Sounds</span><em>about 7 min</em></div>
+  <h2>Say it right</h2>
+  <div class="steps"><b class="t">What to do · about 7 min</b><ol><li>Listen to audio 3. Repeat each sentence and copy the rhythm of <b>used to</b>.</li><li>Listen to audio 4 and repeat the tricky words.</li><li>Do <b>exercise A</b>.</li><li>Do the <b>dictation</b>: play audio 5 and write what you hear (up to three listens), then press Check.</li></ol></div>
+  <div class="audio"><span class="n">🎧 3</span><span class="t">"Used to" in sentences</span><audio controls="" preload="none" src="audio/b3-usedto.mp3"></audio></div>
+  <div class="box bluet"><b>used to</b> (past habit) sounds like <b>YOOST-tuh</b>: the "d" disappears and "to" is weak. In <b>be used to</b>, we say the same sounds: "I'm <b>YOOST-tuh</b> cooking."</div>
+  <div class="audio"><span class="n">🎧 4</span><span class="t">Tricky words</span><audio controls="" preload="none" src="audio/b4-sounds.mp3"></audio></div>
+  <div class="grid g4">
+    <div class="card c1"><b>conscience</b><br>KON-shuns</div><div class="card c2"><b>actually</b><br>AK-choo-uh-lee</div><div class="card c3"><b>obviously</b><br>OB-vee-us-lee</div><div class="card c4"><b>relieved</b><br>rih-LEEVD</div>
+    <div class="card c1"><b>depressed</b><br>dih-PREST</div><div class="card c2"><b>waterfall</b><br>WAW-ter-fawl</div><div class="card c3"><b>flaws</b><br>FLAWZ</div><div class="card c4"><b>tasty</b><br>TAY-stee</div>
+  </div>
+  <div class="ex" data-ex="pA"><div class="exh"><b>A</b>Choose the best answer.</div><div id="pbox"><div class="item"><span class="no">1</span><span class="q">How do we say 'used to' (past habit)?</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  YOOZD too</button><button data-v="b" aria-pressed="true">b  YOOST tuh</button><button data-v="c" aria-pressed="false">c  YOOS too</button></div></div><div class="item"><span class="no">2</span><span class="q">How do we say 'conscience'?</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  kon-SY-ens</button><button data-v="b" aria-pressed="true">b  KON-shuns</button><button data-v="c" aria-pressed="false">c  KOHN-see-ens</button></div></div><div class="item"><span class="no">3</span><span class="q">Where is the stress in 'waterfall'?</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  WAW-ter-fawl</button><button data-v="b" aria-pressed="false">b  wa-TER-fawl</button><button data-v="c" aria-pressed="false">c  wa-ter-FAWL</button></div></div><div class="item"><span class="no">4</span><span class="q">How do we say 'relieved'?</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  rih-LEEVD (2 syllables)</button><button data-v="b" aria-pressed="false">b  REL-ee-ved (3 syllables)</button><button data-v="c" aria-pressed="false">c  rih-LEV-ed</button></div></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">4 / 4 🎉</span></div></div>
+  <div class="ex" data-ex="pB"><div class="exh"><b>B</b>Dictation: listen and write what you hear.</div>
+    <div class="audio"><span class="n">🎧 5</span><span class="t">Five sentences, each read twice</span><audio controls="" preload="none" src="audio/b6-dictation.mp3"></audio></div><div id="dictbox"><div class="item"><span class="no">1</span><span class="q"><input class="ans w good" data-a="I used to listen to rock when I was a teenager." autocomplete="off" value="I used to listen to rock when I was a teenager."></span></div><div class="item"><span class="no">2</span><span class="q"><input class="ans w good" data-a="I'm not used to waking up this early." autocomplete="off" value="I'm not used to waking up this early."></span></div><div class="item"><span class="no">3</span><span class="q"><input class="ans w good" data-a="She got used to living in a big city." autocomplete="off" value="She got used to living in a big city."></span></div><div class="item"><span class="no">4</span><span class="q"><input class="ans w good" data-a="Thank you for your help. I did it for you." autocomplete="off" value="Thank you for your help. I did it for you."></span></div><div class="item"><span class="no">5</span><span class="q"><input class="ans w good" data-a="We went to the beach to relax." autocomplete="off" value="We went to the beach to relax."></span></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">5 / 5 🎉</span></div></div>
+  
+</section>
+
+<section id="s6">
+  <div class="tab"><b>6</b><span>Listen &amp; read</span><em>about 7 min</em></div>
+  <h2>My grandmother's kitchen</h2>
+  <div class="steps"><b class="t">What to do · about 7 min</b><ol><li>Read the text once without audio. Tap the highlighted words to see their meaning.</li><li>Listen to audio 6 while you read.</li><li>Answer the five questions and press <b>Check</b>. Fix any mistakes.</li><li>Find all the examples of <b>used to</b>, <b>be used to</b> and <b>get used to</b> in the text.</li></ol></div>
+  <div class="audio"><span class="n">🎧 6</span><span class="t">Listen while you read (about 40 seconds)</span><audio controls="" preload="none" src="audio/b5-text.mp3"></audio></div>
+  <div class="text" id="reading">
+    When I was a child, I <mark data-d="used to + base verb: a past habit that has stopped">used to</mark> spend every summer at my grandmother's house. She <mark data-d="used to + base verb: a past habit that has stopped">used to</mark> cook <mark data-d="tasty: having a good flavour">tasty</mark> meals for the whole family, and we <mark data-d="used to + base verb: a past habit that has stopped">used to</mark> eat outside, under the sun. At first, I <mark data-d="be used to + -ing: accustomed to something">wasn't used to</mark> waking up so early, but I <mark data-d="get used to + -ing: to become accustomed to something">got used to</mark> it quickly. Now I live in a big city, and I'm <mark data-d="be used to + -ing: accustomed to something">used to</mark> living without a garden. <mark data-d="actually: in fact (not 'atualmente')">Actually</mark>, I miss the <mark data-d="waterfall: water falling from a high place">waterfall</mark> near her house. We used to walk there after lunch, and I always felt <mark data-d="relieved: happy because a worry has gone">relieved</mark> and happy, with a <mark data-d="clean conscience: the feeling that you have done nothing wrong">clean conscience</mark>. <mark data-d="obviously: in a way that is easy to see">Obviously</mark>, nothing is perfect, but those days had very few <mark data-d="flaws: small faults or weaknesses">flaws</mark>.
+  </div>
+  <p class="hint" id="defbox">Highlighted words: tap one to see its meaning here.</p>
+  <div class="ex" data-ex="lA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="lbox"><div class="item"><span class="no">1</span><span class="q">What did the narrator use to do every summer?</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  Travel abroad</button><button data-v="b" aria-pressed="true">b  Stay at the grandmother's house</button><button data-v="c" aria-pressed="false">c  Work in a restaurant</button></div></div><div class="item"><span class="no">2</span><span class="q">What did the grandmother use to cook?</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  Tasty meals for everyone</button><button data-v="b" aria-pressed="false">b  Only desserts</button><button data-v="c" aria-pressed="false">c  Nothing</button></div></div><div class="item"><span class="no">3</span><span class="q">At first, the narrator _ waking up early.</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  liked</button><button data-v="b" aria-pressed="true">b  wasn't used to</button><button data-v="c" aria-pressed="false">c  used to</button></div></div><div class="item"><span class="no">4</span><span class="q">What does 'I'm used to living without a garden' mean?</span><div class="opts ans good" data-a="a"><button data-v="a" aria-pressed="true">a  It's normal for me now.</button><button data-v="b" aria-pressed="false">b  I used to live without a garden.</button><button data-v="c" aria-pressed="false">c  I want a garden.</button></div></div><div class="item"><span class="no">5</span><span class="q">Where did they walk after lunch?</span><div class="opts ans good" data-a="b"><button data-v="a" aria-pressed="false">a  To a market</button><button data-v="b" aria-pressed="true">b  To the waterfall</button><button data-v="c" aria-pressed="false">c  To the beach</button></div></div></div><div class="tools"><button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite">5 / 5 🎉</span></div></div>
+  
+</section>
+
+<section id="s7">
+  <div class="tab"><b>7</b><span>Speaking</span><em>about 5 min</em></div>
+  <h2>Record yourself</h2>
+  <div class="steps"><b class="t">What to do · about 5 min</b><ol><li>Listen to the model (audio 7) once.</li><li>Prepare 3 notes: what you <b>used to</b> do as a child, something you are <b>used to</b> now, something you had to <b>get used to</b>.</li><li>Open the voice recorder on your <b>phone</b> and record about <b>1 minute</b>.</li><li>Listen to your recording and tick the self-check boxes. Send it to your <b>teacher</b>.</li></ol></div>
+  <div class="audio"><span class="n">🎧 7</span><span class="t">A model answer</span><audio controls="" preload="none" src="audio/b7-model.mp3"></audio></div>
+  <div class="box bluet"><b>Frame:</b> When I was a kid, I used to… I didn't use to… Now I'm used to… It was hard to get used to… Actually, I miss…</div>
+  <div class="box"><b>Self-check</b><br><label><input type="checkbox" data-chk="c1"> I used <i>used to</i> + base verb</label><br><label><input type="checkbox" data-chk="c2"> I used <i>be used to</i> + -ing</label><br><label><input type="checkbox" data-chk="c3"> I used <i>get used to</i> + -ing</label><br><label><input type="checkbox" data-chk="c4"> I used three new words from this homework</label></div>
+  
+</section>
+
+<section id="wrap">
+  <div class="tab"><b>8</b><span>Writing and report</span><em>about 8 min</em></div>
+  <h2>Last step</h2>
+  <div class="steps"><b class="t">What to do · about 8 min</b><ol><li>Rate yourself honestly with the sliders.</li><li>Write a paragraph of about <b>100 words</b>: <i>Then and now</i>. Compare your life as a child with your life today. Use <b>used to</b>, <b>be used to</b>, <b>get used to</b> and at least two <b>to / for</b> phrases.</li><li>Type your name, press <b>Copy my report</b> and send it to your teacher.</li></ol></div>
+  
+  <h3>Your paragraph</h3>
+  <textarea id="hw" aria-label="Paragraph draft" placeholder="When I was a kid, I used to…">When I was a child, I used to live in a small town, and I used to play outside every afternoon. I didn't use to stay indoors, and I didn't use to worry about homework. Now I live in a big city and I'm used to working all day. At first, it was hard to get used to the traffic and the noise, but I got used to it. Actually, I miss those quiet afternoons. Last week I went out for a walk to relax, and I felt relieved. I'm thankful to my family for their support.</textarea>
+  
+  
+  
+  <div class="tools"><button class="btn" id="rep">Copy my report</button><span class="score" id="repmsg" aria-live="polite"></span></div>
+  <textarea id="repbox" readonly="" aria-label="Report" style="min-height:120px;display:none"></textarea>
+  <footer>Audio: synthetic voices (Kokoro). Photos: Wikimedia Commons, see credits below. Your answers are saved only in this browser.<div id="credits"><p>Waterfall: “Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271” by Dietmar Rabich (CC BY-SA 4.0) · Boot: “Leather boots men's” by Petar Milošević (CC BY-SA 4.0) · Sunny: “A sunny summer day” by DPG*o0W0o (CC BY-SA 4.0) · Sleepy: “Im getting sleepy (5419907037)” by Takashi Hososhima from Tokyo, Japan (CC BY-SA 2.0) · Tasty: “Lasagna (1)” by jeffreyw (CC BY 2.0)</p></div></footer>
+</section>
+</main>
+
+
+
+
+</body></html>

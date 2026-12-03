@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karina's English Lessons</title>
+
+<style>
+/* Layout: one page, three lesson cards in order, newest flagged. Same navy and yellow identity as the lessons. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--bluet:#E6F3FF;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--text:#0B1B33;--green:#1B7F5C;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body);padding-inline:18px}
+main{max-width:860px;margin:0 auto;padding-block:26px 70px}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 8px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:10px 20px;text-align:center;font:700 46px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em;margin-top:2px}
+h1{font-size:clamp(32px,6vw,48px)}
+.sub{color:var(--grey);margin:6px 0 0}
+h2{font-size:26px;margin:34px 0 12px}
+.cards{display:grid;gap:14px}
+.card{border:1px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--panel);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:start}
+.card.new{background:var(--yelt);border-color:#F2D869}
+.num{grid-row:1 / span 3;width:54px;height:54px;border-radius:14px;background:var(--navy);color:var(--yel);font:700 28px/54px var(--head);text-align:center}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--grey);text-transform:uppercase}
+.card h3{font-size:25px;margin:0}
+.card p{margin:2px 0 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 11px;font-size:13px;font-weight:700;color:var(--navy)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;font:700 15px var(--body);border-radius:999px;padding:8px 18px;text-decoration:none;background:var(--yel);color:var(--navy);border:2px solid var(--yel)}
+.btn.sec{background:#fff;border-color:var(--line)}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible{outline:3px solid #7CC4FF;outline-offset:2px}
+.tag{display:inline-block;background:var(--navy);color:var(--yel);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;margin-left:8px;vertical-align:middle}
+.prog{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--grey)}
+.prog[hidden]{display:none}
+.box p b{font:inherit;font-weight:700;color:inherit}
+.bar{flex:1 1 120px;max-width:220px;height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.box{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.box b{font-family:var(--head);font-size:19px;color:var(--navy)}
+.b1{background:var(--bluet)}.b2{background:var(--mintt)}.b3{background:var(--lil)}
+.box ul{margin:6px 0 0;padding-left:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.card{grid-template-columns:1fr}.num{grid-row:auto}}
+footer{margin-top:40px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+
+<main>
+  <div class="brand">The English Skyrocket · Level B2</div>
+  <div class="hero"><div class="tile">B2<small>LEVEL</small></div><div><h1>Karina's English Lessons</h1><p class="sub">All your lessons, homework and answer keys in one place. Open a lesson, listen, practice and come back anytime.</p></div></div>
+
+  <h2>Your lessons</h2>
+  <div class="cards">
+    <article class="card">
+      <div class="num">1</div>
+      <div class="kick">Lessons 1 to 5 · Review lesson · 60 min</div>
+      <div><h3>Review of Lessons 1–5</h3><p>Words, grammar, sounds, listening, reading and speaking from our first five lessons. Includes the text "The Disappearing Family Meal".</p>
+        <div class="chips"><span class="chip">present and past tenses</span><span class="chip">there is / are</span><span class="chip">too vs so</span><span class="chip">will vs going to</span><span class="chip">collage vocabulary</span><span class="chip">pronunciation</span></div>
+        <div class="acts"><a class="btn" href="lesson-1-5-review/index.html">Open lesson</a></div></div>
+    </article>
+    <article class="card">
+      <div class="num">2</div>
+      <div class="kick">Lesson 6 · Homework · 60 min</div>
+      <div><h3>Used to, be used to, get used to</h3><p>A guided homework in 8 steps: new words, the three "used to" structures, <i>to</i> vs <i>for</i>, sounds, a short story, and a voice message. At the end you copy a report for your teacher.</p>
+        <div class="chips"><span class="chip">used to</span><span class="chip">be used to</span><span class="chip">get used to</span><span class="chip">to vs for</span><span class="chip">false friend: actually</span></div>
+        <div class="prog" id="p6" hidden><div class="bar"><i id="p6bar"></i></div><span id="p6txt"></span></div>
+        <div class="acts"><a class="btn" href="lesson-6-homework/index.html">Open homework</a><a class="btn sec" href="lesson-6-homework/answer-key.html">Answer key</a></div></div>
+    </article>
+    <article class="card new">
+      <div class="num">3</div>
+      <div class="kick">Lessons 1 to 6 · Review and conversation · 60 min</div>
+      <div><h3>Welcome Back, Karina! <span class="tag">LATEST</span></h3><p>Four weeks away, so we review everything and get you talking: catch-up chat, a describe-it word game, four grammar conversation stations, role-plays, photo talk and a mistake board.</p>
+        <div class="chips"><span class="chip">speaking</span><span class="chip">role-plays</span><span class="chip">pronunciation</span><span class="chip">photo talk</span><span class="chip">common mistakes</span></div>
+        <div class="acts"><a class="btn" href="review-conversation/index.html">Open lesson</a></div></div>
+    </article>
+  </div>
+
+  <h2>What we've covered</h2>
+  <div class="grid">
+    <div class="box b1"><b>Grammar</b><ul><li>Present simple, past simple, continuous tenses</li><li>there is / there are, have</li><li>will vs going to</li><li>used to, be used to, get used to</li><li>to vs for, too vs so</li><li>manage to, unless, feel like + -ing</li></ul></div>
+    <div class="box b2"><b>Vocabulary</b><ul><li>Collage and creativity words</li><li>Family meals: <i>dwindle, commute, bond, cherish</i></li><li>Feelings: <i>relieved, discouraged, overwhelmed</i></li><li>Useful chunks: <i>go back to, in new ways</i></li></ul></div>
+    <div class="box b3"><b>Pronunciation</b><ul><li>Wednesday, Thursday, cancel</li><li>suggest, regularly, decades, schedules</li><li>-le endings and magic e</li><li>"used to" rhythm</li></ul></div>
+  </div>
+
+  <div class="box" style="margin-top:18px"><b>How it works</b><p style="margin:4px 0 0">Every lesson has audio (use headphones) and exercises with <i>Check</i>, <i>Show answers</i> and <i>Reset</i>. Your answers are saved in this browser on this device, so you can stop and continue later. Use <b>"All of Karina's lessons"</b> at the top of each page to come back here.</p></div>
+
+  <footer>Made for Karina by your English teacher. Audio uses synthetic voices. Photos are from Wikimedia Commons; credits are at the bottom of each lesson.</footer>
+</main>
+<script>
+(function(){
+  try{
+    var n=0, parts=['s1','s2','s3','s4','s5','s6','s7'];
+    parts.forEach(function(p){ if(localStorage.getItem('l6:done-'+p)==='1') n++; });
+    if(n>0){
+      document.getElementById('p6').hidden=false;
+      document.getElementById('p6bar').style.width=Math.round(n/parts.length*100)+'%';
+      document.getElementById('p6txt').textContent=n+' of '+parts.length+' parts finished';
+    }
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>

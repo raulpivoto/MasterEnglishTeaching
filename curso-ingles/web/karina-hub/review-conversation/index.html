@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karina · Review Lesson</title>
+
+<style>
+/* Layout: a printed-workbook feel. White page, navy ink, yellow tabs; one sticky lesson bar; cards for activities. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--blue:#7CC4FF;--bluet:#E6F3FF;--mint:#7EE0B8;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--red:#D64538;--redt:#FDE8E5;--green:#1B7F5C;--text:#0B1B33;--amber:#B45309;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+main{max-width:900px;margin:0 auto;padding-inline:18px;padding-bottom:80px}
+img{display:block}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding-top:24px}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:8px 18px;text-align:center;font:700 44px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.sub{color:var(--grey);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#fffffff2;border-bottom:1px solid var(--line);margin-inline:-18px;padding:8px 18px}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 20px var(--head);background:var(--navy);color:var(--yel);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.now{font-size:14px;color:var(--grey);flex:1 1 200px;min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:6px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+nav a.on{background:var(--yel);border-color:var(--yel)}
+section{padding-top:36px}
+.tab{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab b{background:var(--navy);color:var(--yel);border-radius:6px;min-width:28px;text-align:center;font-size:14px;padding:2px 6px}
+.tab span{background:var(--yel);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 14px}
+.tab em{font-style:normal;font-size:13px;color:var(--grey);margin-left:4px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:24px 0 8px}
+p{margin:.4em 0}
+.hint{color:var(--grey);font-size:15px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}
+.yelt{background:var(--yelt);border-color:#F2D869}.bluet{background:var(--bluet);border-color:#B7D9F5}.mintt{background:var(--mintt);border-color:#BFE9D6}.lilt{background:var(--lil);border-color:#D8CEF7}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.c1{background:var(--yelt)}.c2{background:var(--bluet)}.c3{background:var(--mintt)}.c4{background:var(--lil)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.audio .n{background:var(--yel);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.audio .t{font-weight:700;font-size:15px;flex:1 1 160px;min-width:0}
+.audio audio{flex:1 1 260px;min-width:200px;height:38px}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo.wide img{aspect-ratio:21/9}
+.photo figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.flash{perspective:900px;cursor:pointer;min-height:132px}
+.flash .in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .in{transform:rotateY(180deg)}
+.flash .a,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash .a{background:var(--bluet);align-items:center;text-align:center;font:700 22px var(--head);color:var(--navy)}
+.flash .a small{font:600 12px var(--body);color:var(--grey);display:block;margin-top:4px}
+.flash .b{background:var(--yelt);transform:rotateY(180deg);font-size:14px;line-height:1.35;overflow:auto}
+.flash .b i{color:var(--grey)}
+.flash .b u{text-decoration:none;color:var(--amber);font-weight:700}
+.ex{margin:20px 0 8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.exh{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:6px}
+.exh b{flex:none;background:var(--navy);color:var(--yel);border-radius:7px;width:30px;height:30px;text-align:center;line-height:30px;font-family:var(--head);font-size:18px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bluet);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.item .q{flex:1 1 240px;min-width:0}
+input.ans,select.ans,textarea,input.free{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--text);min-width:0;max-width:100%}
+input.ans{width:min(100%,300px)}
+input.ans.w{width:min(100%,520px)}
+select.ans{padding:5px 6px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.flash:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer;color:var(--text)}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.good{border-color:var(--mint)!important;background:var(--mintt)!important}
+.bad{border-color:#E5574B!important;background:var(--redt)!important}
+.opts.good,.opts.bad{background:none!important;border:0!important}
+.opts.good button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.opts.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.btn{font:700 15px var(--body);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--yel);color:var(--navy)}
+.btn.sec{background:var(--panel);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--navy)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;background:var(--yelt);border:1px solid #F2D869;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:6px}
+.model{display:none;background:var(--mintt);border:1px solid #BFE9D6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.model.show{display:block}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.7}
+.text{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.75}
+.text mark{background:var(--yelt);border-bottom:2px solid var(--yel);border-radius:3px;padding:0 2px;cursor:help;color:inherit}
+.wrong{text-decoration:line-through;color:var(--grey)}
+.ok{color:var(--green);font-weight:700}
+.chip{display:inline-block;background:var(--bluet);border:1px solid #B7D9F5;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.say{cursor:pointer;border:0;background:none;font-size:15px;padding:0 4px;color:var(--grey)}
+.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.range span{flex:1 1 220px}
+.range input{accent-color:var(--navy);flex:1 1 140px}
+.mat{display:flex;flex-direction:column;gap:6px}
+.mat .ico{aspect-ratio:4/3;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;color:var(--grey)}
+.mat b{font-family:var(--head);font-size:19px;color:var(--navy)}
+footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}html{scroll-behavior:auto}}
+
+.station{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.station h3{margin:0 0 4px;font-size:22px}
+.station .rv{font-size:15px;margin:2px 0 8px}
+.station ol{margin:6px 0;padding-left:22px}.station li{margin:3px 0}
+.station .fr{font-size:14px;background:#ffffffaa;border-radius:10px;padding:6px 10px;margin:8px 0}
+.station .cc{font-size:14px;margin-top:6px}
+.role{border:2px dashed #9AA7BD;border-radius:14px;padding:12px 14px;background:#fff}
+.role b.who{background:var(--navy);color:var(--yel);border-radius:999px;padding:1px 10px;font-size:13px;margin-right:6px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+.ph2{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph2 b{position:absolute;left:8px;top:8px;background:var(--navy);color:var(--yel);border-radius:999px;width:28px;height:28px;text-align:center;line-height:28px}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
+
+<main>
+<div class="brand">The English Skyrocket · Review &amp; conversation lesson · Level B2</div>
+<div class="hero"><div class="tile">60<small>MINUTES</small></div><div><h1>Welcome Back, Karina!</h1><p class="sub">Four weeks away. Let's review Lessons 1 to 6 and get you talking again.</p></div></div>
+<div class="bar" role="navigation" aria-label="Lesson sections"><nav id="nav"></nav></div>
+
+<section id="plan">
+  <div class="tab"><b>i</b><span>Lesson plan</span></div>
+  <h2>Today's route</h2>
+  <div class="tbl"><table><thead><tr><th>Min</th><th>Stage</th><th>What we do</th><th>Skill</th></tr></thead><tbody>
+  <tr><td>0–5</td><td>1 Catch-up</td><td>What happened in four weeks? Free talk with past and present perfect</td><td>Speaking</td></tr>
+  <tr><td>5–13</td><td>2 Words</td><td>Describe-it game with words from all our lessons, matching</td><td>Vocabulary</td></tr>
+  <tr><td>13–28</td><td>3 Grammar talk</td><td>Four conversation stations: used to, now vs always, plans, stories</td><td>Grammar + speaking</td></tr>
+  <tr><td>28–38</td><td>4 Pronunciation</td><td>Tricky words, "used to" rhythm, shadowing, dictation</td><td>Sounds</td></tr>
+  <tr><td>38–50</td><td>5 Role-plays</td><td>Catching up with a friend, a problem at a restaurant, a debate, photo talk</td><td>Fluency</td></tr>
+  <tr><td>50–55</td><td>6 Mistake board</td><td>Fix the most common mistakes, fast</td><td>Accuracy</td></tr>
+  <tr><td>55–60</td><td>7 Wrap-up</td><td>How did it go? Goals and homework</td><td>Reflection</td></tr>
+  </tbody></table></div>
+  <p class="hint">Tip: tap a flashcard to flip it. Use <b>Check</b>, <b>Show answers</b> and <b>Reset</b> under each exercise. Teacher notes are folded under each stage.</p>
+</section>
+
+<section id="s1">
+  <div class="tab"><b>1</b><span>Catch-up</span><em>5 min</em></div>
+  <h2>What have you been up to?</h2>
+  <figure class="photo wide"><img src="img/photos/sunny.jpg" alt="Blue sky with the sun" loading="lazy"><figcaption>Four weeks later…</figcaption></figure>
+  <div class="audio"><span class="n">🎧 1</span><span class="t">Four catch-up questions</span><audio controls preload="none" src="audio/k1-catchup.mp3"></audio></div>
+  <div class="grid g2">
+    <div class="card c1"><b>1</b> What have you done in the last four weeks?<br><b>2</b> What was the best part?</div>
+    <div class="card c2"><b>3</b> What are you working on or learning at the moment?<br><b>4</b> Is there anything you're looking forward to?</div>
+  </div>
+  <div class="box lilt"><b>Useful frames:</b> "I've been…" · "Last week I went to…" · "I was … when…" · "I'm going to…" · "I'm still getting used to…"</div>
+  <details><summary>Teacher notes</summary><p>Let Karina talk for 3 minutes with very few interruptions. Note 3 mistakes on the board (do not correct yet). They will come back in the Mistake board. Praise any use of the present perfect or past continuous.</p></details>
+</section>
+
+<section id="s2">
+  <div class="tab"><b>2</b><span>Words</span><em>8 min</em></div>
+  <h2>Describe it, don't say it</h2>
+  <p>Flip a card, then <b>explain the word without saying it</b>. Your partner guesses. Then use the word in a sentence about <b>your own life</b>.</p>
+  <div class="box bluet"><b>Explain with:</b> "It's a thing / person / feeling that…" · "It's similar to…" · "It's the opposite of…" · "You use it when…"</div>
+  <div class="grid g4" id="cards"></div>
+  <div class="ex" data-ex="wA"><div class="exh"><b>A</b>Match each word with its meaning.</div><div id="matchbox"></div></div>
+  <details><summary>Teacher notes</summary><p>Play 6 to 8 cards. If she is stuck, give the first letter. Keep a list of the words she does not know and add them to her Live Language Doc. Words come from Lessons 2 to 6: <i>eager, willing to, painstakingly, dwindle, commute, rely on, bond, cherish, manage to, overthinking, discouraged, relieved, flaws, clean conscience, outlet, repurpose</i>.</p></details>
+</section>
+
+<section id="s3">
+  <div class="tab"><b>3</b><span>Grammar talk</span><em>15 min</em></div>
+  <h2>Four conversation stations</h2>
+  <p>Pick a station. Read the review, then <b>talk</b>. Use the frames. Your teacher listens for the grammar and for the mistakes in the red box.</p>
+  <div class="grid g2" id="stations"></div>
+  <div class="box"><b>Quick-fire reminders:</b> <b>too</b> + adjective = a problem ("too salty"), <b>so</b> = intensifier ("so beautiful") · <b>listen to</b> (on purpose) vs <b>hear</b> (it just reaches you) · <b>make</b> = create, <b>do</b> = perform an activity · <b>for</b> + noun, benefit, duration, thanks; <b>to</b> + verb, destination, recipient.</div>
+  <div class="audio"><span class="n">🎧 2</span><span class="t">Rapid-fire questions (play after the stations)</span><audio controls preload="none" src="audio/k9-rapidfire.mp3"></audio></div>
+  <div class="ex" data-ex="gA"><div class="exh"><b>A</b>Quick check: choose the correct answer.</div><div id="mcbox"></div></div>
+  <details><summary>Teacher notes</summary><p>Spend about 3 minutes per station. Do not stop her for every error: choose the one grammar point of the station. Use the rapid-fire audio at the end for a speed round. Typical problems from our lessons: <i>used to + -ing</i>, missing <i>-ing</i> after <i>be</i>, base verb after <i>will</i>, <i>while</i> + simple instead of continuous, <i>one day for week</i>.</p></details>
+</section>
+
+<section id="s4">
+  <div class="tab"><b>4</b><span>Pronunciation</span><em>10 min</em></div>
+  <h2>Sounds we practiced</h2>
+  <div class="audio"><span class="n">🎧 3</span><span class="t">Tricky words: listen and repeat</span><audio controls preload="none" src="audio/k2-words.mp3"></audio></div>
+  <div class="grid g4">
+    <div class="card c1"><b>Wednesday</b><br>WENZ-day</div><div class="card c2"><b>Thursday</b><br>THURZ-day</div><div class="card c3"><b>cancel</b><br>CAN-sl</div><div class="card c4"><b>suggest</b><br>suh-JEST</div>
+    <div class="card c1"><b>regularly</b><br>REG-yoo-lar-lee</div><div class="card c2"><b>decades</b><br>DEK-aydz</div><div class="card c3"><b>schedules</b><br>SKEJ-oolz</div><div class="card c4"><b>argue</b><br>AR-gyoo</div>
+    <div class="card c1"><b>lawyer</b><br>LOY-er</div><div class="card c2"><b>conscience</b><br>KON-shuns</div><div class="card c3"><b>actually</b><br>AK-choo-uh-lee</div><div class="card c4"><b>obviously</b><br>OB-vee-us-lee</div>
+  </div>
+  <div class="audio"><span class="n">🎧 4</span><span class="t">"Used to": the rhythm</span><audio controls preload="none" src="audio/k3-usedto.mp3"></audio></div>
+  <div class="box bluet"><b>used to</b> sounds like <b>YOOST-tuh</b>. The "d" disappears and "to" is weak. Same sound in "I'm <b>used to</b> cooking."</div>
+  <div class="audio"><span class="n">🎧 5</span><span class="t">Shadowing: first slow, then natural speed</span><audio controls preload="none" src="audio/k4-shadowing.mp3"></audio></div>
+  <div class="box yelt"><b>Shadowing:</b> say the sentence <b>together with</b> the voice, copying rhythm and stress. Do it 2 times for each sentence.</div>
+  <div class="ex" data-ex="pB"><div class="exh"><b>A</b>Dictation: listen and write what you hear.</div>
+    <div class="audio"><span class="n">🎧 6</span><span class="t">Four sentences, each read twice</span><audio controls preload="none" src="audio/k8-dictation.mp3"></audio></div><div id="dictbox"></div></div>
+  <details><summary>Teacher notes</summary><p>Ask her to tap the stress on the table for <i>regularly, decades, obviously</i>. Silent letters: <i>Wednesday</i> (the first d), <i>lawyer</i> (LOY-er). For the dictation, accept contractions in either form.</p></details>
+</section>
+
+<section id="s5">
+  <div class="tab"><b>5</b><span>Role-plays</span><em>12 min</em></div>
+  <h2>Let's talk</h2>
+  <p>Choose <b>two</b> of the four activities. Listen to the model first, then do it in your own words.</p>
+  <div class="role"><h3>Role-play 1 · Catching up with an old friend</h3>
+    <p><b class="who">You</b> You moved to a new city (or started a new job) a month ago. Use <i>used to</i>, <i>get used to</i> and <i>manage to</i>.<br><b class="who">Teacher</b> "How have you been?" · "What was it like at first?" · "Did you manage to…?" · "Are you used to it now?"</p>
+    <div class="audio"><span class="n">🎧 7</span><span class="t">Model: Sara and Jake</span><audio controls preload="none" src="audio/k5-catchup-dialogue.mp3"></audio></div>
+    <div class="ex" data-ex="lA"><div class="exh"><b>L</b>After listening, choose the correct answer.</div><div id="lbox"></div></div></div>
+  <div class="role" style="margin-top:12px"><h3>Role-play 2 · A problem at a restaurant</h3>
+    <p><b class="who">You</b> You asked for a salad without onions, but it has onions. The soup is too salty and you waited 40 minutes. <b class="who">Teacher</b> You are the waiter. Apologize and offer a solution.</p>
+    <div class="box bluet"><b>Phrases:</b> "Excuse me, I asked for…" · "It's too…" · "I was waiting for…" · "Could you bring me…?" · "Thank you for your help."</div>
+    <div class="audio"><span class="n">🎧 8</span><span class="t">Model: customer and waiter</span><audio controls preload="none" src="audio/k6-restaurant.mp3"></audio></div></div>
+  <div class="role" style="margin-top:12px"><h3>Role-play 3 · Debate: "Phones should be banned at the dinner table"</h3>
+    <div class="grid g3"><div class="box mintt"><b>Agree</b><br>I couldn't agree more.<br>That's exactly what I think.</div><div class="box yelt"><b>Disagree politely</b><br>That's a fair point, but…<br>I see it differently because…</div><div class="box bluet"><b>Give a compromise</b><br>What if we…?<br>It depends on…<br>Even though…</div></div>
+    <div class="audio"><span class="n">🎧 9</span><span class="t">Model debate</span><audio controls preload="none" src="audio/k7-debate.mp3"></audio></div></div>
+  <div class="role" style="margin-top:12px"><h3>Photo talk</h3>
+    <p>Choose a photo. <b>1)</b> Describe it with <i>there is / there are</i>. <b>2)</b> Say what you <b>used to</b> do in a place like this. <b>3)</b> Invent a story: what <b>was happening</b> when something unexpected happened?</p>
+    <div class="pgrid">
+      <figure class="ph2"><b>1</b><img src="img/photos/waterfall.jpg" alt="A waterfall in a forest" loading="lazy"></figure>
+      <figure class="ph2"><b>2</b><img src="img/photos/dinner.jpg" alt="A table full of dishes" loading="lazy"></figure>
+      <figure class="ph2"><b>3</b><img src="img/photos/leaves.jpg" alt="Autumn leaves" loading="lazy"></figure>
+      <figure class="ph2"><b>4</b><img src="img/photos/lasagna.jpg" alt="Lasagna" loading="lazy"></figure>
+      <figure class="ph2"><b>5</b><img src="img/photos/sleepy.jpg" alt="A sleepy cat" loading="lazy"></figure>
+      <figure class="ph2"><b>6</b><img src="img/photos/sunny.jpg" alt="Sunny sky" loading="lazy"></figure>
+    </div></div>
+  <details><summary>Teacher notes</summary><p>Do the activity once, give feedback on ONE grammar point and ONE pronunciation point, then repeat it. Record the second round if she agrees. Role-play 1 practices Lessons 4 and 6, role-play 2 practices <i>too / so</i>, <i>to / for</i> and the past continuous, role-play 3 practices the opinion language from Lesson 5.</p></details>
+</section>
+
+<section id="s6">
+  <div class="tab"><b>6</b><span>Mistake board</span><em>5 min</em></div>
+  <h2>Fix it fast</h2>
+  <p>These are common mistakes from our lessons. Write the correct sentence.</p>
+  <div class="ex" data-ex="mB"><div class="exh"><b>A</b>Rewrite each sentence correctly.</div><div id="errbox"></div></div>
+  <details><summary>Teacher notes</summary><p>Add the three mistakes you wrote down in the catch-up and ask her to correct them herself. Ask WHY each one is wrong, not only the correction.</p></details>
+</section>
+
+<section id="s7">
+  <div class="tab"><b>7</b><span>Wrap-up</span><em>5 min</em></div>
+  <h2>How did it go?</h2>
+  <div id="rates"></div>
+  <h3>Goals for the next four weeks</h3>
+  <textarea id="hw" aria-label="My goals" placeholder="1. I want to…&#10;2. I will practice…"></textarea>
+  <div class="tools"><span class="score" id="wc">0 words</span><button class="btn sec" id="copy">Copy text</button></div>
+  <div class="box yelt"><b>Homework:</b> finish the <a href="https://claude.ai/artifact/E9HebmNHcVy3csuidzfVmm" target="_blank" rel="noopener">Lesson 6 homework</a> (used to, be used to, get used to, to vs for), and send a 1-minute voice message about <i>"Then and now"</i>.</div>
+  <footer>Audio: synthetic voices (Kokoro). Photos: Wikimedia Commons, see credits below. Your answers are saved only in this browser.<div id="credits"></div></footer>
+</section>
+</main>
+<script>
+
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const store = { get(k){ try{ return localStorage.getItem('kr:'+k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem('kr:'+k, v) }catch(e){} } };
+const norm = s => (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+const CARDS=[
+["eager","adj.","excited and impatient to do something","I'm eager to start.","animado para"],
+["willing to","adj.","ready to do something if needed","She's willing to help.","disposto a"],
+["painstakingly","adv.","with great care and effort","He painstakingly cut each piece.","meticulosamente"],
+["dwindle","verb","to become smaller little by little","Sales have dwindled.","diminuir aos poucos"],
+["commute","noun","the daily trip between home and work","My commute takes an hour.","trajeto casa-trabalho"],
+["rely on","verb","to depend on someone or something","I rely on my notes.","depender de"],
+["bond","verb","to build a close relationship","We bonded on the trip.","criar laços"],
+["cherish","verb","to value something very much","I cherish those memories.","valorizar muito"],
+["manage to","verb","to succeed in doing something difficult","I managed to finish.","conseguir fazer"],
+["overthinking","noun","thinking about something too much","Stop overthinking it.","pensar demais"],
+["discouraged","adj.","having lost confidence or motivation","She felt discouraged.","desencorajado"],
+["relieved","adj.","happy because a worry has gone","I was relieved.","aliviado"],
+["flaws","noun","small faults or weaknesses","Nobody is without flaws.","defeitos"],
+["clean conscience","noun","the feeling that you did nothing wrong","I sleep with a clean conscience.","consciência limpa"],
+["outlet","noun","a way of expressing feelings or energy","Art is an outlet.","válvula de escape"],
+["repurpose","verb","to use something for a new purpose","We repurpose old jars.","reaproveitar"]];
+$('#cards').innerHTML=CARDS.map(c=>`<div class="flash" tabindex="0" role="button" aria-label="Flashcard: ${c[0]}. Press Enter to flip"><div class="in"><div class="a"><span>${c[0]}<small>${c[1]}</small></span></div><div class="b"><u>${c[2]}</u><i>“${c[3]}”</i><span class="hint">PT: ${c[4]}</span></div></div></div>`).join('');
+$$('.flash').forEach(f=>{const t=()=>f.classList.toggle('f');f.addEventListener('click',t);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+const MATCH=[["dwindle","to become smaller little by little"],["rely on","to depend on someone or something"],["manage to","to succeed in doing something difficult"],["overthinking","thinking about something too much"],["discouraged","having lost confidence or motivation"],["relieved","happy because a worry has gone"],["flaws","small faults or weaknesses"],["outlet","a way of expressing feelings or energy"]];
+const defs=MATCH.map(m=>m[1]).sort((a,b)=>a.localeCompare(b));
+$('#matchbox').innerHTML=MATCH.map((m,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><b>${m[0]}</b></span><select class="ans" data-a="${m[1]}"><option value="">choose…</option>${defs.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('');
+const ST=[
+{c:'c1',t:'A · Then and now',rv:'<b>used to</b> + base verb (past habit) · <b>be used to</b> + -ing (normal now) · <b>get used to</b> + -ing (becoming normal)',q:['What did you use to do after school or on Sundays?','What is something you weren\'t used to at first, but now it is normal?','What are you getting used to right now?','Is there something you used to like but don\'t anymore?'],fr:'"When I was a kid, I used to…" · "I\'m not used to…" · "It took me a month to get used to…"',cc:'✘ I used to listening → ✔ I used to <b>listen</b> · ✘ I didn\'t used to → ✔ I didn\'t <b>use</b> to'},
+{c:'c2',t:'B · Now and always',rv:'<b>present simple</b>: habits and facts · <b>present continuous</b>: now, temporary, changing · <b>always</b> + continuous: annoying habits',q:['What does a typical weekday look like for you?','What are you working on or learning at the moment?','What is something people around you are always doing that annoys you?','What is changing in your life or in your city?'],fr:'"Right now I\'m…" · "This week I\'m…" · "He\'s always…!"',cc:'✘ I\'m knowing → ✔ I <b>know</b> · ✘ He is work now → ✔ He is <b>working</b> now'},
+{c:'c3',t:'C · Plans and promises',rv:'<b>will</b>: decisions now, promises · <b>going to</b>: plans · <b>manage to</b> · <b>unless</b> · <b>feel like</b> + -ing · <b>want</b> + person + <b>to</b>',q:['What are you going to do this weekend? And what will you do if it rains?','What is something difficult you managed to do recently?','What do you feel like doing right now?','What do you want the people around you to understand about you?'],fr:'"Unless it rains, I\'ll…" · "I managed to…" · "I want you to…"',cc:'✘ I will managed → ✔ I will <b>manage</b> · ✘ I want that you → ✔ I want <b>you to</b>'},
+{c:'c4',t:'D · Stories',rv:'<b>past simple</b>: finished events · <b>past continuous</b>: in progress/background · <b>past perfect</b>: earlier event · <b>there was/were</b>',q:['Tell me about a time something unexpected happened while you were doing something ordinary.','What had already happened when you arrived at your last party or meeting?','Where were you born? What was there ten years ago that isn\'t there now?','Tell me about your last vacation: where, with whom, what did you do?'],fr:'"I was … when…" · "By the time I arrived, … had already…" · "There was / were…"',cc:'✘ While I walked, I was seeing a fox → ✔ While I <b>was walking</b>, I <b>saw</b> a fox · ✘ There was three people → ✔ There <b>were</b>'}];
+$('#stations').innerHTML=ST.map(s=>`<div class="station ${s.c}"><h3>${s.t}</h3><p class="rv">${s.rv}</p><ol>${s.q.map(q=>`<li>${q}</li>`).join('')}</ol><div class="fr"><b>Frames:</b> ${s.fr}</div><div class="cc"><b>Watch out:</b> ${s.cc}</div></div>`).join('');
+function mc(id,list){ $(id).innerHTML=list.map((q,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${q[0]}</span><div class="opts ans" data-a="${'abc'[q[2]]}">${q[1].map((o,j)=>`<button data-v="${'abc'[j]}">${'abc'[j]}  ${o}</button>`).join('')}</div></div>`).join('') }
+mc('#mcbox',[
+["When I was a kid, I _ play outside every day.",["used to","am used to","get used to"],0],
+["I'm not _ waking up this early.",["use to","used to","using to"],1],
+["Right now I _ a book about history.",["read","am reading","was reading"],1],
+["He is always _ his keys. It's so annoying!",["losing","lose","lost"],0],
+["I was cooking when the phone _.",["rang","was ringing","rings"],0],
+["_ you manage to finish the report?",["Do","Did","Were"],1],
+["_ it rains tomorrow, we'll go to the beach.",["Unless","If not","Except"],0],
+["I feel like _ pizza tonight.",["eat","to eat","eating"],2],
+["She told me she _ already left.",["has","had","was"],1],
+["Thank you _ your help.",["to","for","of"],1]]);
+const DICT=["I'm not used to waking up this early, but I'm getting used to it.","Unless it rains, we're going to have a picnic.","I was cooking when the phone rang.","Even though they're busy, they eat together on Sundays."];
+$('#dictbox').innerHTML=DICT.map((d,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><input class="ans w" data-a="${d}" autocomplete="off"></span></div>`).join('');
+mc('#lbox',[["When did Sara move to the new city?",["Last week","Last month","Last year"],1],["What is she still getting used to?",["The new city","Her job","The weather"],0],["What did she use to do?",["Drive everywhere","Walk everywhere","Take a taxi"],1],["What was she doing when a neighbor started talking to her?",["Waiting for the bus","Walking her dog","Shopping"],0],["What will Jake do unless it rains?",["Call her","Visit her in March","Cook dinner"],1]]);
+const ERR=[["I'm work from home today.","I'm working from home today.|I work from home today."],["I love to pizza.","I love pizza."],["It was the better decision of my life.","It was the best decision of my life."],["I will managed to finish it.","I will manage to finish it."],["Did you went to the party?","Did you go to the party?"],["We sat down on the table.","We sat down at the table."],["I visit my grandmother one day for week.","I visit my grandmother once a week.|I visit my grandmother one day a week."],["My tea is of lemon balm.","My tea is a lemon balm tea."]];
+$('#errbox').innerHTML=ERR.map((e,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><span class="wrong">${e[0]}</span><br><input class="ans w" data-a="${e[1]}" autocomplete="off" placeholder="Write the correct sentence"></span></div>`).join('');
+// ---------- exercises engine ----------
+function getVal(el){ if(el.classList.contains('opts')){const b=el.querySelector('[aria-pressed=true]');return b?b.dataset.v:''} return el.value }
+function setVal(el,v){ if(el.classList.contains('opts')){ $$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)) } else el.value=v }
+function mark(el,s){ el.classList.remove('good','bad'); if(s) el.classList.add(s) }
+$$('.opts.ans').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mark(g,null)}));
+$$('.ex[data-ex]').forEach(ex=>{
+  const id=ex.dataset.ex, items=$$('.ans',ex);
+  const bar=document.createElement('div'); bar.className='tools';
+  bar.innerHTML='<button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite"></span>';
+  ex.appendChild(bar);
+  const [chk,show,reset]=$$('button',bar), score=$('.score',bar);
+  const ok=el=>{const raw=el.dataset.a, v=getVal(el); if(el.classList.contains('opts')||el.tagName==='SELECT') return norm(raw.split('|')[0])===norm(v); return raw.split('|').map(norm).includes(norm(v))};
+  try{(JSON.parse(store.get(id)||'[]')).forEach((v,i)=>items[i]&&setVal(items[i],v))}catch(e){}
+  const save=()=>store.set(id,JSON.stringify(items.map(getVal)));
+  ex.addEventListener('input',save);ex.addEventListener('change',save);ex.addEventListener('click',e=>{if(e.target.closest('.opts'))save()});
+  items.forEach(el=>el.addEventListener('input',()=>mark(el,null)));
+  chk.onclick=()=>{let n=0;items.forEach(el=>{const r=ok(el);if(r)n++;mark(el,getVal(el)===''?null:(r?'good':'bad'))});score.textContent=`${n} / ${items.length}`+(n===items.length?' 🎉':'')};
+  show.onclick=()=>{items.forEach(el=>{setVal(el,el.dataset.a.split('|')[0]);mark(el,'good')});score.textContent='';save()};
+  reset.onclick=()=>{items.forEach(el=>{setVal(el,'');mark(el,null)});score.textContent='';save()};
+});
+
+// ---------- nav ----------
+const STAGES=[["s1","Catch-up"],["s2","Words"],["s3","Grammar talk"],["s4","Pronunciation"],["s5","Role-plays"],["s6","Mistake board"],["s7","Wrap-up"]];
+$('#nav').innerHTML=[['plan','Plan']].concat(STAGES).map(s=>`<a href="#${s[0]}" data-t="${s[0]}">${s[1]}</a>`).join('');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))})},{rootMargin:'-30% 0px -60% 0px'}):null;
+if(io)['plan'].concat(STAGES.map(s=>s[0])).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+// ---------- self rating, homework ----------
+const RATES=["I can use the new vocabulary in my own sentences","I can choose the right tense","I can pronounce the tricky words","I understood the listening","I can explain my ideas fluently"];
+$('#rates').innerHTML=RATES.map((r,i)=>`<div class="range"><span>${r}</span><input type="range" min="1" max="5" value="${store.get('rate'+i)||3}" data-r="${i}" aria-label="${r}"><b id="rv${i}">${store.get('rate'+i)||3}/5</b></div>`).join('');
+$$('[data-r]').forEach(r=>r.addEventListener('input',()=>{$('#rv'+r.dataset.r).textContent=r.value+'/5';store.set('rate'+r.dataset.r,r.value)}));
+const hw=$('#hw'),wc=$('#wc');hw.value=store.get('hw')||'';const count=()=>{wc.textContent=(hw.value.trim()?hw.value.trim().split(/\s+/).length:0)+' words'};count();
+hw.addEventListener('input',()=>{store.set('hw',hw.value);count()});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(hw.value);e.target.textContent='Copied ✓'}catch(_){hw.select()}setTimeout(()=>e.target.textContent='Copy text',1500)};
+// one audio at a time
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
+// photo credits
+const CREDITS=[{"what": "Leaves", "title": "File:Autumn leaves on the ground in Quebec City.jpg", "artist": "Wilfredor", "license": "CC BY-SA 4.0"}, {"what": "Shared meal", "title": "File:Liat Portal for Foodie Disorder - Thanksgiving dinner spread.jpg", "artist": "HaJunkiyada", "license": "CC BY-SA 4.0"}, {"what": "Waterfall", "title": "File:Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0"}, {"what": "Sunny", "title": "File:A sunny summer day.jpg", "artist": "DPG*o0W0o", "license": "CC BY-SA 4.0"}, {"what": "Sleepy", "title": "File:Im getting sleepy (5419907037).jpg", "artist": "Takashi Hososhima from Tokyo, Japan", "license": "CC BY-SA 2.0"}, {"what": "Tasty", "title": "File:Lasagna (1).jpg", "artist": "jeffreyw", "license": "CC BY 2.0"}];
+$('#credits').innerHTML='<p>'+CREDITS.map(x=>`${x.what}: “${x.title.replace(/^File:/,'').replace(/\.\w+$/,'')}” by ${x.artist||'unknown'} (${x.license})`).join(' · ')+'</p>';
+</script>
+
+</body>
+</html>
