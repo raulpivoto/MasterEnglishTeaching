@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Present Perfect vs Past Simple</title>
+
+<style>
+/* Layout: a printed-workbook feel. White page, navy ink, yellow tabs; one sticky lesson bar; cards for activities. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--blue:#7CC4FF;--bluet:#E6F3FF;--mint:#7EE0B8;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--red:#D64538;--redt:#FDE8E5;--green:#1B7F5C;--text:#0B1B33;--amber:#B45309;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+main{max-width:900px;margin:0 auto;padding-inline:18px;padding-bottom:80px}
+img{display:block}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding-top:24px}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:8px 18px;text-align:center;font:700 44px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.sub{color:var(--grey);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#fffffff2;border-bottom:1px solid var(--line);margin-inline:-18px;padding:8px 18px}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 20px var(--head);background:var(--navy);color:var(--yel);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.now{font-size:14px;color:var(--grey);flex:1 1 200px;min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:6px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+nav a.on{background:var(--yel);border-color:var(--yel)}
+section{padding-top:36px}
+.tab{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab b{background:var(--navy);color:var(--yel);border-radius:6px;min-width:28px;text-align:center;font-size:14px;padding:2px 6px}
+.tab span{background:var(--yel);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 14px}
+.tab em{font-style:normal;font-size:13px;color:var(--grey);margin-left:4px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:24px 0 8px}
+p{margin:.4em 0}
+.hint{color:var(--grey);font-size:15px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}
+.yelt{background:var(--yelt);border-color:#F2D869}.bluet{background:var(--bluet);border-color:#B7D9F5}.mintt{background:var(--mintt);border-color:#BFE9D6}.lilt{background:var(--lil);border-color:#D8CEF7}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.c1{background:var(--yelt)}.c2{background:var(--bluet)}.c3{background:var(--mintt)}.c4{background:var(--lil)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.audio .n{background:var(--yel);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.audio .t{font-weight:700;font-size:15px;flex:1 1 160px;min-width:0}
+.audio audio{flex:1 1 260px;min-width:200px;height:38px}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo.wide img{aspect-ratio:21/9}
+.photo figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.flash{perspective:900px;cursor:pointer;min-height:132px}
+.flash .in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .in{transform:rotateY(180deg)}
+.flash .a,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash .a{background:var(--bluet);align-items:center;text-align:center;font:700 22px var(--head);color:var(--navy)}
+.flash .a small{font:600 12px var(--body);color:var(--grey);display:block;margin-top:4px}
+.flash .b{background:var(--yelt);transform:rotateY(180deg);font-size:14px;line-height:1.35;overflow:auto}
+.flash .b i{color:var(--grey)}
+.flash .b u{text-decoration:none;color:var(--amber);font-weight:700}
+.ex{margin:20px 0 8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.exh{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:6px}
+.exh b{flex:none;background:var(--navy);color:var(--yel);border-radius:7px;width:30px;height:30px;text-align:center;line-height:30px;font-family:var(--head);font-size:18px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bluet);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.item .q{flex:1 1 240px;min-width:0}
+input.ans,select.ans,textarea,input.free{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--text);min-width:0;max-width:100%}
+input.ans{width:min(100%,300px)}
+input.ans.w{width:min(100%,520px)}
+select.ans{padding:5px 6px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.flash:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer;color:var(--text)}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.good{border-color:var(--mint)!important;background:var(--mintt)!important}
+.bad{border-color:#E5574B!important;background:var(--redt)!important}
+.opts.good,.opts.bad{background:none!important;border:0!important}
+.opts.good button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.opts.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.btn{font:700 15px var(--body);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--yel);color:var(--navy)}
+.btn.sec{background:var(--panel);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--navy)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;background:var(--yelt);border:1px solid #F2D869;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:6px}
+.model{display:none;background:var(--mintt);border:1px solid #BFE9D6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.model.show{display:block}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.7}
+.text{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.75}
+.text mark{background:var(--yelt);border-bottom:2px solid var(--yel);border-radius:3px;padding:0 2px;cursor:help;color:inherit}
+.wrong{text-decoration:line-through;color:var(--grey)}
+.ok{color:var(--green);font-weight:700}
+.chip{display:inline-block;background:var(--bluet);border:1px solid #B7D9F5;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.say{cursor:pointer;border:0;background:none;font-size:15px;padding:0 4px;color:var(--grey)}
+.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.range span{flex:1 1 220px}
+.range input{accent-color:var(--navy);flex:1 1 140px}
+.mat{display:flex;flex-direction:column;gap:6px}
+.mat .ico{aspect-ratio:4/3;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;color:var(--grey)}
+.mat b{font-family:var(--head);font-size:19px;color:var(--navy)}
+footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}html{scroll-behavior:auto}}
+
+.station{border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.station h3{margin:0 0 4px;font-size:22px}
+.station .rv{font-size:15px;margin:2px 0 8px}
+.station ol{margin:6px 0;padding-left:22px}.station li{margin:3px 0}
+.station .fr{font-size:14px;background:#ffffffaa;border-radius:10px;padding:6px 10px;margin:8px 0}
+.station .cc{font-size:14px;margin-top:6px}
+.role{border:2px dashed #9AA7BD;border-radius:14px;padding:12px 14px;background:#fff}
+.role b.who{background:var(--navy);color:var(--yel);border-radius:999px;padding:1px 10px;font-size:13px;margin-right:6px}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+.ph2{margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ph2 img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ph2 b{position:absolute;left:8px;top:8px;background:var(--navy);color:var(--yel);border-radius:999px;width:28px;height:28px;text-align:center;line-height:28px}
+
+.pgrid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:700px){.pgrid4{grid-template-columns:repeat(2,1fr)}}
+
+.cover{position:relative;border-radius:22px;overflow:hidden;margin:10px 0 16px;min-height:330px;display:flex;align-items:flex-end;background:var(--navy)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,23,55,.0) 20%,rgba(0,23,55,.55) 60%,rgba(0,23,55,.92))}
+.cover .in{position:relative;z-index:2;padding:28px 30px;color:#fff;width:100%}
+.cover .brand{color:#FFE7A0}
+.cover .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cover h1{color:#fff;font-size:clamp(32px,6.5vw,54px);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cover .sub{color:#E8EEF8;margin:6px 0 0;font-size:18px}
+.cover .tile{box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cover .verbs{position:absolute;z-index:2;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.cover .verbs span{background:rgba(255,255,255,.92);color:var(--navy);font:700 15px var(--body);border-radius:999px;padding:3px 13px}
+.cover .verbs span:nth-child(odd){background:var(--yel)}
+@media(max-width:640px){.cover .verbs{display:none}.cover .in{padding:22px 18px}}
+.cover .when{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cover .when span{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+@media(max-width:640px){.strip{grid-template-columns:1fr}}
+.strip figure,.wide{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
+.strip img,.wide img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.wide img{aspect-ratio:21/8}
+.strip figcaption,.wide figcaption{padding:7px 12px;font-size:14px;color:var(--text)}
+.strip figcaption b,.wide figcaption b{color:var(--navy)}
+
+mark.pp{background:#CFF1E2;border-radius:4px;padding:0 3px}mark.ps{background:#FFF0A6;border-radius:4px;padding:0 3px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}@media(max-width:640px){.grid.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
+
+<main>
+<header class="cover">
+  <img src="img/photos/cover.jpg" alt="An airplane wing above the clouds">
+  <div class="verbs" aria-hidden="true"><span>have been</span><span>has seen</span><span>went</span><span>haven't tried</span><span>saw</span><span>has eaten</span></div>
+  <div class="in">
+    <div class="brand">The English Skyrocket · Mini lesson · Level B2</div>
+    <div class="row"><div class="tile">B2<small>LEVEL</small></div><div><h1>Present Perfect or Past Simple?</h1><p class="sub">A quick first look: when to use <i>have been</i> and when to use <i>went</i></p></div></div>
+    <div class="when" aria-hidden="true"><span>🌍 ever</span><span>🚫 never</span><span>⏱️ just</span><span>✅ already</span><span>❓ yet</span></div>
+  </div>
+</header>
+<div class="bar" role="navigation" aria-label="Lesson sections"><nav id="nav"></nav></div>
+
+<section id="plan">
+  <div class="tab"><b>i</b><span>Lesson plan</span></div>
+  <h2>Today's route</h2>
+  <div class="tbl"><table><thead><tr><th>Min</th><th>Stage</th><th>What we do</th><th>Skill</th></tr></thead><tbody>
+  <tr><td>0–5</td><td>1 Warm-up</td><td>Listen to a short dialogue with both tenses</td><td>Listening</td></tr>
+  <tr><td>5–15</td><td>2 Explanation</td><td>Form, meaning and one simple rule</td><td>Grammar</td></tr>
+  <tr><td>15–25</td><td>3 Practice</td><td>Choose, complete, match and fix the mistake</td><td>Accuracy</td></tr>
+  <tr><td>25–33</td><td>4 Speaking</td><td>"Have you ever…?" chain with photos</td><td>Fluency</td></tr>
+  <tr><td>33–35</td><td>5 Wrap-up</td><td>How did it go?</td><td>Reflection</td></tr>
+  <tr><td>At home</td><td>6 Homework</td><td>Write 6 sentences about your experiences</td><td>Writing</td></tr>
+  </tbody></table></div>
+  <p class="hint">This is a short introduction, not the whole topic. We compare the two tenses and leave <i>for / since</i> and <i>have been doing</i> for later. Use <b>Check</b>, <b>Show answers</b> and <b>Reset</b> under each exercise.</p>
+</section>
+
+<section id="s1">
+  <div class="tab"><b>1</b><span>Warm-up</span><em>5 min</em></div>
+  <h2>Two tenses, one conversation</h2>
+  <div class="steps"><b class="t">What to do</b><ol><li>Listen once. Do not read the script.</li><li>Notice the two tenses: one is <b>have + ___</b>, the other is a plain past verb.</li><li>Answer the three questions.</li></ol></div>
+  <div class="audio"><span class="n">🎧 1</span><span class="t">Amy and Ben talk about London</span><audio controls preload="none" src="audio/w1-dialogue.mp3"></audio></div>
+  <div class="ex" data-ex="lA"><div class="exh"><b>L</b>After listening, choose the correct answer.</div><div id="lbox"></div></div>
+  <details><summary>Show the script</summary><p><b>Amy:</b> Ben, <mark class="pp">have you ever been</mark> to London?<br><b>Ben:</b> Yes, <mark class="pp">I have</mark>. <mark class="pp">I've been</mark> there twice.<br><b>Amy:</b> Really? When <mark class="ps">did you go</mark>?<br><b>Ben:</b> I <mark class="ps">went</mark> in 2019, and again last summer.<br><b>Amy:</b> What <mark class="ps">did you do</mark> there?<br><b>Ben:</b> I <mark class="ps">visited</mark> museums and <mark class="ps">took</mark> a lot of photos. <mark class="pp">Have you been</mark> there?<br><b>Amy:</b> No, <mark class="pp">I haven't</mark>. But <mark class="pp">I've always wanted</mark> to go.<br><span class="hint"><mark class="pp">Present Perfect</mark> = the experience. <mark class="ps">Past Simple</mark> = the details of one finished time.</span></p></details>
+  <details><summary>Teacher notes</summary><p>Ask Karina what she noticed before showing the script. Keep this to 5 minutes. The key idea to plant: the first question has no time (Have you ever been?), the follow-up questions have a finished time (When did you go?).</p></details>
+</section>
+
+<section id="s2">
+  <div class="tab"><b>2</b><span>Explanation</span><em>10 min</em></div>
+  <h2>Present Perfect in 3 steps</h2>
+  <h3>1 · Form: have / has + past participle</h3>
+  <div class="grid g3">
+    <div class="card c3"><b>Positive (+)</b><br>I / you / we / they <b>have</b> + <b>participle</b><br>he / she / it <b>has</b> + <b>participle</b><br>I <b>have been</b> to Rome.</div>
+    <div class="card c1"><b>Negative (–)</b><br><b>haven't / hasn't</b> + participle<br>She <b>hasn't seen</b> it.</div>
+    <div class="card c2"><b>Question (?)</b><br><b>Have / Has</b> + subject + participle?<br><b>Have</b> you <b>tried</b> it?<br>Yes, I <b>have</b>. / No, I <b>haven't</b>.</div>
+  </div>
+  <div class="audio"><span class="n">🎧 2</span><span class="t">Three forms: base, past, participle</span><audio controls preload="none" src="audio/w2-participles.mp3"></audio></div>
+  <div class="tbl"><table><thead><tr><th colspan="6">Regular verbs: participle = past form (+ed). Irregular verbs: learn the 3 forms.</th></tr></thead><tbody>
+  <tr><td>go · went · <b>gone</b></td><td>see · saw · <b>seen</b></td><td>eat · ate · <b>eaten</b></td><td>do · did · <b>done</b></td><td>write · wrote · <b>written</b></td><td>take · took · <b>taken</b></td></tr>
+  <tr><td colspan="6">be · was/were · <b>been</b> &nbsp;·&nbsp; have · had · <b>had</b> &nbsp;·&nbsp; visit · visited · <b>visited</b> (regular: past = participle)</td></tr>
+  </tbody></table></div>
+
+  <h3>2 · Meaning: what is the difference?</h3>
+  <div class="grid g2">
+    <div class="card c1"><b>Past Simple</b> · a <b>finished time</b><br>
+      <svg viewBox="0 0 300 64" role="img" aria-label="Timeline: an action at a finished point in the past, before now" style="width:100%;max-width:320px"><line x1="10" y1="36" x2="285" y2="36" stroke="#001737" stroke-width="3"/><circle cx="90" cy="36" r="10" fill="#FFCD04" stroke="#001737" stroke-width="3"/><text x="90" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#001737">2019</text><line x1="230" y1="26" x2="230" y2="46" stroke="#001737" stroke-width="3"/><text x="230" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#001737">NOW</text></svg>
+      <br>I <b>went</b> to London <b>in 2019</b>.<br>She <b>finished</b> it <b>an hour ago</b>.</div>
+    <div class="card c2"><b>Present Perfect</b> · <b>no finished time</b>, a link to now<br>
+      <svg viewBox="0 0 300 64" role="img" aria-label="Timeline: an experience at an unspecified time that connects to now" style="width:100%;max-width:320px"><line x1="10" y1="36" x2="285" y2="36" stroke="#001737" stroke-width="3"/><path d="M40 36 Q135 6 228 34" fill="none" stroke="#1B7F5C" stroke-width="4"/><polygon points="230,35 219,27 218,41" fill="#1B7F5C"/><text x="135" y="14" text-anchor="middle" font-size="13" font-weight="700" fill="#001737">sometime in my life</text><line x1="230" y1="26" x2="230" y2="46" stroke="#001737" stroke-width="3"/><text x="230" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#001737">NOW</text></svg>
+      <br>I <b>have been</b> to London.<br>She <b>has finished</b> it. (it's done now)</div>
+  </div>
+  <div class="tbl"><table><thead><tr><th></th><th>Past Simple</th><th>Present Perfect</th></tr></thead><tbody>
+  <tr><td><b>Time words</b></td><td>yesterday · last week · in 2019 · two days ago · when?</td><td>ever · never · just · already · yet · so far · this week · today</td></tr>
+  <tr><td><b>Main idea</b></td><td>a finished event, with its time</td><td>an experience or a recent result that matters now</td></tr>
+  <tr><td><b>Example</b></td><td>I <b>saw</b> that movie last night.</td><td>I <b>have seen</b> that movie. (so I know the story)</td></tr>
+  </tbody></table></div>
+  <div class="audio"><span class="n">🎧 3</span><span class="t">Compare 3 pairs</span><audio controls preload="none" src="audio/w3-pairs.mp3"></audio></div>
+
+  <h3>3 · One simple rule</h3>
+  <div class="box yelt"><b>Is there a finished time word?</b> (yesterday, last year, in 2019, ago, <i>When…?</i>)<br>✔ <b>YES</b> → Past Simple. &nbsp; ✘ <b>NO</b> → Present Perfect is possible.</div>
+  <div class="box bluet"><b>Natural pattern:</b> start with the experience (<b>Present Perfect</b>), then give details (<b>Past Simple</b>).<br>"<b>Have you ever been</b> to Japan?" → "Yes, I <b>have</b>. I <b>went</b> in 2022." → "When <b>did</b> you <b>go</b>? What <b>did</b> you <b>see</b>?"</div>
+  <div class="box yelt"><b>Dica Brasil:</b> o Present Perfect <b>não</b> é "pretérito perfeito" do português. ✘ I <span class="wrong">have gone</span> there <span class="wrong">yesterday</span> → ✔ I <b>went</b> there yesterday. · ✘ <span class="wrong">Did</span> you ever try sushi? → ✔ <b>Have</b> you ever tried sushi? · "Já fui" = <i>I've been</i> (experiência); "Fui ontem" = <i>I went</i> (data certa).</div>
+  <details><summary>Teacher notes</summary><p>Step 1 (3 min): play audio 2, she repeats. Step 2 (4 min): do the two timelines on the board and read the time words aloud. Step 3 (3 min): the rule. Do not add for/since or continuous forms today. Common mistakes to listen for: <i>have + yesterday</i>, <i>did you ever</i>, <i>I have went</i>, <i>I didn't see it yet</i>.</p></details>
+</section>
+
+<section id="s3">
+  <div class="tab"><b>3</b><span>Practice</span><em>10 min</em></div>
+  <h2>Practice time</h2>
+  <div class="steps"><b class="t">What to do</b><ol><li>Do A to D. Try first, then press <b>Check</b>.</li><li>Fix the red answers.</li><li>Say each correct sentence out loud.</li></ol></div>
+  <div class="ex" data-ex="pA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="mcbox"></div></div>
+  <div class="ex" data-ex="pB"><div class="exh"><b>B</b>Complete the sentences (Past Simple or Present Perfect).</div><div id="gapbox"></div></div>
+  <div class="ex" data-ex="pC"><div class="exh"><b>C</b>Match the base verb with its past participle.</div><div id="matchbox"></div></div>
+  <div class="ex" data-ex="pD"><div class="exh"><b>D</b>Fix the mistake: rewrite each sentence correctly.</div><div id="fixbox"></div></div>
+  <details><summary>Teacher notes</summary><p>A and B together in class, C and D alone or as pairs. For D ask WHY it is wrong (finished time word / "ever" needs Present Perfect / "yet" with a negative needs Present Perfect).</p></details>
+</section>
+
+<section id="s4">
+  <div class="tab"><b>4</b><span>Speaking</span><em>8 min</em></div>
+  <h2>Have you ever…?</h2>
+  <div class="steps"><b class="t">What to do</b><ol><li>Choose a photo. Ask your partner: <b>Have you ever…?</b></li><li>If the answer is yes, ask <b>2 or 3 follow-up questions</b> in the Past Simple.</li><li>Then swap roles.</li></ol></div>
+  <figure class="wide"><img src="img/photos/passport.jpg" alt="A passport page with many travel stamps" loading="lazy"><figcaption><b>Have you ever…</b> travelled to another country? Which places have you visited?</figcaption></figure>
+  <div class="pgrid4">
+    <figure class="ph2"><b>1</b><img src="img/photos/hamburger.jpg" alt="A hamburger" loading="lazy"></figure>
+    <figure class="ph2"><b>2</b><img src="img/photos/waterfall.jpg" alt="A waterfall in a forest" loading="lazy"></figure>
+    <figure class="ph2"><b>3</b><img src="img/photos/dog.jpg" alt="A dog" loading="lazy"></figure>
+    <figure class="ph2"><b>4</b><img src="img/photos/party.jpg" alt="A birthday cake with candles" loading="lazy"></figure>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card c1"><b>1</b> Have you ever tried a food that you didn't like?<br><b>2</b> Have you ever visited a place like a waterfall or a national park?<br><b>3</b> Have you ever had a pet?<br><b>4</b> Have you ever organized a surprise party?</div>
+    <div class="card c2"><b>5</b> Have you ever missed a flight or a train?<br><b>6</b> Have you ever learned something new online?<br><b>7</b> Have you ever lost something important?<br><b>8</b> Have you ever been to a concert?</div>
+  </div>
+  <div class="role"><h3>Model chain</h3>
+    <p><b class="who">A</b>Have you ever <b>missed</b> a flight?<br><b class="who">B</b>Yes, I <b>have</b>. / No, I <b>haven't</b>. <i>(Present Perfect)</i><br><b class="who">A</b>When <b>did</b> it <b>happen</b>? Where <b>were</b> you going? What <b>did</b> you <b>do</b>? <i>(Past Simple)</i></p>
+    <div class="box bluet"><b>Frame:</b> "Yes, I have. It happened… I was going to… I (didn't)… In the end, I…"</div></div>
+  <details><summary>Teacher notes</summary><p>Let her lead as many chains as possible. Note 3 sentences to correct at the end: ideally one with a wrong tense (e.g. <i>I have gone there last year</i>). Praise the pattern: experience question first, details after.</p></details>
+</section>
+
+<section id="s5">
+  <div class="tab"><b>5</b><span>Wrap-up</span><em>2 min</em></div>
+  <h2>How did it go?</h2>
+  <div class="box mintt"><b>Remember:</b> finished time word (<i>yesterday, in 2019, ago, when</i>) → <b>Past Simple</b>. Experience or recent result, no time → <b>Present Perfect</b>.</div>
+  <div id="rates"></div>
+</section>
+
+<section id="s6">
+  <div class="tab"><b>6</b><span>Homework</span><em>at home</em></div>
+  <h2>Your homework</h2>
+  <div class="steps"><b class="t">What to do</b><ol><li>Write <b>3 experiences</b> with the Present Perfect (use <i>ever, never, already, yet</i> at least once).</li><li>After each one, add <b>1 detail</b> in the Past Simple with a finished time.</li><li>Read it aloud and press <b>Copy text</b> to send it to your teacher.</li></ol></div>
+  <div class="box yelt"><b>Example:</b> I have never been to Japan. → I almost went there in 2022, but I didn't have enough vacation days.</div>
+  <div class="ex"><div class="exh"><b>W</b>Write 6 sentences (3 + 3).</div>
+    <textarea id="hw" aria-label="Homework draft" placeholder="I have…"></textarea>
+    <div class="tools"><span class="score" id="wc">0 words</span><button class="btn sec" id="copy">Copy text</button></div></div>
+  <footer>Audio: synthetic voices (Kokoro). Texts: original, written for this lesson. Photos: Wikimedia Commons, see credits below. Your answers are saved only in this browser.<div id="credits"></div></footer>
+</section>
+</main>
+<script>
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const store = { get(k){ try{ return localStorage.getItem('pp:'+k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem('pp:'+k, v) }catch(e){} } };
+const norm = s => (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function mc(id,list){ $(id).innerHTML=list.map((q,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${q[0]}</span><div class="opts ans" data-a="${'abc'[q[2]]}">${q[1].map((o,j)=>`<button data-v="${'abc'[j]}">${'abc'[j]}  ${o}</button>`).join('')}</div></div>`).join('') }
+const fillers=(id,list,w)=>{$(id).innerHTML=list.map((g,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${g[0].replace('_',`<input class="ans" style="width:${w||150}px" data-a="${g[1]}" autocomplete="off">`)}</span></div>`).join('')};
+
+mc('#lbox',[["Has Ben been to London?",["Yes, he has","No, he hasn't"],0],["When did he go?",["In 2019 and last summer","Only last summer","He never went"],0],["Has Amy been to London?",["Yes, she has","No, she hasn't"],1]]);
+mc('#mcbox',[["I _ to Rome in 2018.",["have been","went","have gone"],1],["_ you ever eaten sushi?",["Did","Have","Do"],1],["She _ her keys, so she can't get in.",["lost","has lost","was losing"],1],["We _ that movie last night.",["have seen","saw","have saw"],1],["I've never _ a horse.",["ride","rode","ridden"],2],["A: Have you finished? B: Yes, I _ it five minutes ago.",["have finished","finished","finish"],1]]);
+fillers('#gapbox',[["I _ (visit) London twice.","have visited|'ve visited"],["She _ (not / see) that movie yet.","hasn't seen|has not seen"],["_ you ever tried Japanese food?","Have"],["We _ (go) to Paris last summer.","went"],["He _ (write) three emails today.","has written|'s written"],["I _ (not / be) to Japan.","haven't been|have not been|'ve not been"]],170);
+const MT=[["go","gone"],["see","seen"],["eat","eaten"],["write","written"],["take","taken"],["do","done"]];
+const pasts=MT.map(m=>m[1]).sort();
+$('#matchbox').innerHTML=MT.map((m,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><b>${m[0]}</b></span><select class="ans" data-a="${m[1]}"><option value="">choose…</option>${pasts.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('');
+const FIX=[["I have gone to the beach yesterday.","I went to the beach yesterday."],["Did you ever try sushi?","Have you ever tried sushi?"],["She has finished the report two hours ago.","She finished the report two hours ago."],["I didn't see that movie yet.","I haven't seen that movie yet.|I have not seen that movie yet."]];
+$('#fixbox').innerHTML=FIX.map((d,i)=>`<div class="item" style="display:block"><p style="margin:0 0 4px"><span class="no" style="display:inline-block;margin-right:8px">${i+1}</span><span class="wrong">${d[0]}</span></p><input class="ans w" style="width:100%" data-a="${d[1]}" autocomplete="off" aria-label="Correct sentence ${i+1}"></div>`).join('');
+// ---------- exercises engine ----------
+function getVal(el){ if(el.classList.contains('opts')){const b=el.querySelector('[aria-pressed=true]');return b?b.dataset.v:''} return el.value }
+function setVal(el,v){ if(el.classList.contains('opts')){ $$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)) } else el.value=v }
+function mark(el,s){ el.classList.remove('good','bad'); if(s) el.classList.add(s) }
+$$('.opts.ans').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mark(g,null)}));
+$$('.ex[data-ex]').forEach(ex=>{
+  const id=ex.dataset.ex, items=$$('.ans',ex);
+  const bar=document.createElement('div'); bar.className='tools';
+  bar.innerHTML='<button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite"></span>';
+  ex.appendChild(bar);
+  const [chk,show,reset]=$$('button',bar), score=$('.score',bar);
+  const ok=el=>{const raw=el.dataset.a, v=getVal(el); if(el.classList.contains('opts')||el.tagName==='SELECT') return norm(raw.split('|')[0])===norm(v); return raw.split('|').map(norm).includes(norm(v))};
+  try{(JSON.parse(store.get(id)||'[]')).forEach((v,i)=>items[i]&&setVal(items[i],v))}catch(e){}
+  const save=()=>store.set(id,JSON.stringify(items.map(getVal)));
+  ex.addEventListener('input',save);ex.addEventListener('change',save);ex.addEventListener('click',e=>{if(e.target.closest('.opts'))save()});
+  items.forEach(el=>el.addEventListener('input',()=>mark(el,null)));
+  chk.onclick=()=>{let n=0;items.forEach(el=>{const r=ok(el);if(r)n++;mark(el,getVal(el)===''?null:(r?'good':'bad'))});score.textContent=`${n} / ${items.length}`+(n===items.length?' 🎉':'')};
+  show.onclick=()=>{items.forEach(el=>{setVal(el,el.dataset.a.split('|')[0]);mark(el,'good')});score.textContent='';save()};
+  reset.onclick=()=>{items.forEach(el=>{setVal(el,'');mark(el,null)});score.textContent='';save()};
+});
+
+// ---------- nav ----------
+const STAGES=[["s1","Warm-up"],["s2","Explanation"],["s3","Practice"],["s4","Speaking"],["s5","Wrap-up"],["s6","Homework"]];
+$('#nav').innerHTML=[['plan','Plan']].concat(STAGES).map(s=>`<a href="#${s[0]}" data-t="${s[0]}">${s[1]}</a>`).join('');
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))})},{rootMargin:'-30% 0px -60% 0px'}):null;
+if(io)['plan'].concat(STAGES.map(s=>s[0])).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+const RATES=["I understand the form: have / has + participle","I can choose between Past Simple and Present Perfect","I can ask 'Have you ever…?' and follow up in the Past Simple"];
+$('#rates').innerHTML=RATES.map((r,i)=>`<div class="range"><span>${r}</span><input type="range" min="1" max="5" value="${store.get('rate'+i)||3}" data-r="${i}" aria-label="${r}"><b id="rv${i}">${store.get('rate'+i)||3}/5</b></div>`).join('');
+$$('[data-r]').forEach(r=>r.addEventListener('input',()=>{$('#rv'+r.dataset.r).textContent=r.value+'/5';store.set('rate'+r.dataset.r,r.value)}));
+const hw=$('#hw'),wc=$('#wc');hw.value=store.get('hw')||'';const count=()=>{wc.textContent=(hw.value.trim()?hw.value.trim().split(/\s+/).length:0)+' words'};count();
+hw.addEventListener('input',()=>{store.set('hw',hw.value);count()});
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(hw.value);e.target.textContent='Copied ✓'}catch(_){hw.select()}setTimeout(()=>e.target.textContent='Copy text',1500)};
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
+const CREDITS=[{"what": "Hamburger", "title": "File:Hamburger - 1.jpg", "artist": "Helen Penjam", "license": "CC BY 2.0"},{"what": "Dog", "title": "File:Dog portrait Budapest.jpg", "artist": "CONTRERAS Roberto", "license": "CC BY 4.0"},{"what": "Party", "title": "File:Birthday cake with 6 candles.JPG", "artist": "Editor:Rlevente Original author:Ardfern", "license": "CC BY-SA 4.0"},{"what": "Waterfall", "title": "File:Beech Forest (AU), Great Otway National Park, Beauchamp Falls -- 2019 -- 1271.jpg", "artist": "Dietmar Rabich", "license": "CC BY-SA 4.0"},{"what":"Cover","title":"File:Airplane wing sky and clouds.jpg","artist":"Tobias1984","license":"CC BY-SA 3.0"},{"what":"Passport","title":"File:Russian passport with stamps.jpg","artist":"ChelizTolyattida","license":"CC0"}];
+$('#credits').innerHTML='<p>'+CREDITS.map(x=>`${x.what}: “${x.title.replace(/^File:/,'').replace(/\.\w+$/,'')}” by ${x.artist||'unknown'} (${x.license})`).join(' · ')+'</p>';
+</script>
+
+</body>
+</html>
