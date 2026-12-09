@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Karina · Lesson 5 Homework</title>
+
+<style>
+/* Layout: a printed-workbook feel. White page, navy ink, yellow tabs; one sticky lesson bar; cards for activities. */
+:root{--navy:#001737;--yel:#FFCD04;--yelt:#FFF4BF;--blue:#7CC4FF;--bluet:#E6F3FF;--mint:#7EE0B8;--mintt:#E2F7EE;--lil:#EFEAFE;--grey:#5B6B82;--line:#D5DCE8;--panel:#F3F6FB;--red:#D64538;--redt:#FDE8E5;--green:#1B7F5C;--text:#0B1B33;--amber:#B45309;
+--head:"Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:Calibri,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:#fff;color:var(--text);font:17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.15;margin:0}
+main{max-width:900px;margin:0 auto;padding-inline:18px;padding-bottom:80px}
+img{display:block}
+.brand{font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding-top:24px}
+.hero{display:flex;gap:18px;align-items:center;margin:14px 0 6px;flex-wrap:wrap}
+.tile{flex:none;background:var(--yel);color:var(--navy);border-radius:16px;padding:8px 18px;text-align:center;font:700 44px/1 var(--head)}
+.tile small{display:block;font:700 11px var(--body);letter-spacing:.2em}
+.hero h1{font-size:clamp(30px,6vw,46px)}
+.sub{color:var(--grey);margin:4px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:#fffffff2;border-bottom:1px solid var(--line);margin-inline:-18px;padding:8px 18px}
+.prog{flex:1 1 160px;height:12px;background:var(--line);border-radius:999px;overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;width:0;background:var(--yel);transition:width .4s}
+.donebox{display:flex;gap:10px;align-items:center;background:var(--mintt);border:1px solid #BFE9D6;border-radius:12px;padding:10px 14px;margin-top:16px;font-weight:700}
+.donebox input{width:22px;height:22px;accent-color:var(--navy)}
+.steps{background:var(--bluet);border:1px solid #B7D9F5;border-radius:14px;padding:12px 16px;margin:10px 0}
+.steps ol{margin:6px 0 0;padding-left:22px}
+.steps li{margin:4px 0}
+.steps b.t{display:inline-block;background:var(--navy);color:var(--yel);border-radius:999px;padding:0 10px;font-size:13px;margin-right:6px}
+.bar .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.clock{font:700 20px var(--head);background:var(--navy);color:var(--yel);border-radius:10px;padding:2px 12px;font-variant-numeric:tabular-nums}
+.now{font-size:14px;color:var(--grey);flex:1 1 200px;min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;white-space:nowrap;padding-top:6px}
+nav a{font-size:13px;font-weight:700;text-decoration:none;color:var(--navy);background:var(--panel);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+nav a.on{background:var(--yel);border-color:var(--yel)}
+section{padding-top:36px}
+.tab{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.tab b{background:var(--navy);color:var(--yel);border-radius:6px;min-width:28px;text-align:center;font-size:14px;padding:2px 6px}
+.tab span{background:var(--yel);color:var(--navy);border-radius:6px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 14px}
+.tab em{font-style:normal;font-size:13px;color:var(--grey);margin-left:4px}
+h2{font-size:clamp(26px,5vw,34px);margin-bottom:10px}
+h3{font-size:21px;margin:24px 0 8px}
+p{margin:.4em 0}
+.hint{color:var(--grey);font-size:15px}
+.box{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin:12px 0}
+.yelt{background:var(--yelt);border-color:#F2D869}.bluet{background:var(--bluet);border-color:#B7D9F5}.mintt{background:var(--mintt);border-color:#BFE9D6}.lilt{background:var(--lil);border-color:#D8CEF7}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.grid>*{min-width:0}
+@media(max-width:700px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.g2{grid-template-columns:1fr}}
+.card{border-radius:14px;padding:14px;border:1px solid var(--line)}
+.c1{background:var(--yelt)}.c2{background:var(--bluet)}.c3{background:var(--mintt)}.c4{background:var(--lil)}
+.audio{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--navy);color:#fff;border-radius:14px;padding:10px 14px;margin:10px 0}
+.audio .n{background:var(--yel);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px}
+.audio .t{font-weight:700;font-size:15px;flex:1 1 160px;min-width:0}
+.audio audio{flex:1 1 260px;min-width:200px;height:38px}
+.photo{margin:0;border-radius:14px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo.wide img{aspect-ratio:21/9}
+.photo figcaption{position:absolute;left:8px;bottom:8px;background:#fff;color:var(--navy);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);text-align:left;padding:6px 8px;border-bottom:2px solid var(--line)}
+td{padding:7px 8px;font-size:16px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);white-space:nowrap}
+.flash{perspective:900px;cursor:pointer;min-height:132px}
+.flash .in{position:relative;width:100%;height:100%;min-height:132px;transition:transform .5s;transform-style:preserve-3d}
+.flash.f .in{transform:rotateY(180deg)}
+.flash .a,.flash .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:12px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line)}
+.flash .a{background:var(--bluet);align-items:center;text-align:center;font:700 22px var(--head);color:var(--navy)}
+.flash .a small{font:600 12px var(--body);color:var(--grey);display:block;margin-top:4px}
+.flash .b{background:var(--yelt);transform:rotateY(180deg);font-size:14px;line-height:1.35;overflow:auto}
+.flash .b i{color:var(--grey)}
+.flash .b u{text-decoration:none;color:var(--amber);font-weight:700}
+.ex{margin:20px 0 8px;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.exh{display:flex;gap:10px;align-items:center;font-weight:700;margin-bottom:6px}
+.exh b{flex:none;background:var(--navy);color:var(--yel);border-radius:7px;width:30px;height:30px;text-align:center;line-height:30px;font-family:var(--head);font-size:18px}
+.item{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px dashed var(--line)}
+.item:last-of-type{border-bottom:0}
+.item .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bluet);text-align:center;line-height:28px;font-weight:700;font-size:14px}
+.item .q{flex:1 1 240px;min-width:0}
+input.ans,select.ans,textarea,input.free{font:inherit;border:2px solid var(--line);border-radius:10px;padding:5px 10px;background:#fff;color:var(--text);min-width:0;max-width:100%}
+input.ans{width:min(100%,300px)}
+input.ans.w{width:min(100%,520px)}
+select.ans{padding:5px 6px;max-width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,.flash:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{font:inherit;border:2px solid var(--line);background:#fff;border-radius:999px;padding:3px 14px;cursor:pointer;color:var(--text)}
+.opts button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.good{border-color:var(--mint)!important;background:var(--mintt)!important}
+.bad{border-color:#E5574B!important;background:var(--redt)!important}
+.opts.good,.opts.bad{background:none!important;border:0!important}
+.opts.good button[aria-pressed=true]{background:var(--green);border-color:var(--green)}
+.opts.bad button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0 2px}
+.btn{font:700 15px var(--body);border:0;border-radius:999px;padding:8px 18px;cursor:pointer;background:var(--yel);color:var(--navy)}
+.btn.sec{background:var(--panel);border:1px solid var(--line)}
+.score{font-weight:700;color:var(--navy)}
+.wb{display:flex;flex-wrap:wrap;gap:8px;background:var(--yelt);border:1px solid #F2D869;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:6px}
+.model{display:none;background:var(--mintt);border:1px solid #BFE9D6;border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px}
+.model.show{display:block}
+textarea{width:100%;min-height:150px;font-size:17px;line-height:1.7}
+.text{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.75}
+.text mark{background:var(--yelt);border-bottom:2px solid var(--yel);border-radius:3px;padding:0 2px;cursor:help;color:inherit}
+.wrong{text-decoration:line-through;color:var(--grey)}
+.ok{color:var(--green);font-weight:700}
+.chip{display:inline-block;background:var(--bluet);border:1px solid #B7D9F5;border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;margin:2px 4px 2px 0}
+details{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.say{cursor:pointer;border:0;background:none;font-size:15px;padding:0 4px;color:var(--grey)}
+.range{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line)}
+.range span{flex:1 1 220px}
+.range input{accent-color:var(--navy);flex:1 1 140px}
+.pic{display:flex;flex-direction:column;gap:6px}
+.pic .photo img{aspect-ratio:4/3}
+.pic b{font-family:var(--head);font-size:19px;color:var(--navy)}
+.pic input{width:100%}
+.mat{display:flex;flex-direction:column;gap:6px}
+.mat .ico{aspect-ratio:4/3;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:30px;color:var(--grey)}
+.mat b{font-family:var(--head);font-size:19px;color:var(--navy)}
+footer{margin-top:44px;color:var(--grey);font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}html{scroll-behavior:auto}}
+.cover{position:relative;border-radius:22px;overflow:hidden;margin:10px 0 16px;min-height:330px;display:flex;align-items:flex-end;background:var(--navy)}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,23,55,.0) 20%,rgba(0,23,55,.55) 60%,rgba(0,23,55,.92))}
+.cover .in{position:relative;z-index:2;padding:28px 30px;color:#fff;width:100%}
+.cover .brand{color:#FFE7A0}
+.cover .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.cover h1{color:#fff;font-size:clamp(32px,6.5vw,54px);text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cover .sub{color:#E8EEF8;margin:6px 0 0;font-size:18px}
+.cover .tile{box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cover .verbs{position:absolute;z-index:2;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:70%}
+.cover .verbs span{background:rgba(255,255,255,.92);color:var(--navy);font:700 15px var(--body);border-radius:999px;padding:3px 13px}
+.cover .verbs span:nth-child(odd){background:var(--yel)}
+@media(max-width:640px){.cover .verbs{display:none}.cover .in{padding:22px 18px}}
+.cover .when{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cover .when span{border:1.5px solid rgba(255,255,255,.7);border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700}
+
+.grid.g4{grid-template-columns:repeat(4,1fr)}@media(max-width:700px){.g4{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<p style="margin:0;padding:14px 18px 0;max-width:900px;margin-inline:auto"><a href="../index.html" style="font:700 14px Calibri,Arial,sans-serif;color:#001737;text-decoration:none;background:#F3F6FB;border:1px solid #D5DCE8;border-radius:999px;padding:5px 14px">← All of Karina's lessons</a></p>
+
+<main>
+<header class="cover">
+  <img src="img/photos/cover.jpg" alt="A tropical beach with white sand, clear water and a driftwood tree">
+  <div class="verbs" aria-hidden="true"><span>I felt</span><span>I got</span><span>once</span><span>as if</span><span>managed to</span><span>used to</span></div>
+  <div class="in">
+    <div class="brand">The English Skyrocket · Homework · Lesson 5 · Level B2</div>
+    <div class="row"><div class="tile">L5<small>HOMEWORK</small></div><div><h1>Karina's Homework: Lesson 5</h1><p class="sub">Past Simple review · in / on / at · be able to and manage to · used to · -ing nouns</p></div></div>
+    <div class="when" aria-hidden="true"><span>📅 December 8th</span><span>🎧 6 audios</span><span>⏱️ about 65 min</span></div>
+  </div>
+</header>
+
+<div class="bar" role="region" aria-label="Your progress">
+  <div class="row"><span class="clock" id="pct">0%</span><div class="prog" aria-hidden="true"><i id="progfill"></i></div><span class="now" id="now">0 of 7 parts finished</span></div>
+  <nav id="nav" aria-label="Homework parts"></nav>
+</div>
+
+<section id="plan">
+  <div class="tab"><b>i</b><span>How to do this homework</span></div>
+  <h2>Start here</h2>
+  <p>This homework follows your notes from Lesson 5. I checked everything you wrote and said, and I added the points we did not have time to explain. Look for the two badges:</p>
+  <p><span class="chip">✔ From class</span> we worked on it together · <span class="chip" style="background:var(--yelt);border-color:#F2D869">★ NEW</span> we did not cover it in class, so read it carefully.</p>
+  <ol class="steps" style="padding-left:40px">
+    <li>Use <b>headphones</b> and work through the parts <b>in order</b>.</li>
+    <li>Each part starts with a blue box that tells you <b>exactly what to do</b>.</li>
+    <li>Try every exercise <b>before</b> pressing <b>Show answers</b>. Press <b>Check</b>, fix the red answers, and check again.</li>
+    <li>When a part is finished, tick <b>"I finished this part"</b>. Your answers are saved on this device.</li>
+    <li>At the end, press <b>Copy my report</b> and send it to your teacher.</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Part</th><th>What you do</th><th>Time</th></tr></thead>
+    <tbody>
+      <tr><td>1 Past Simple</td><td>Your speaking, corrected and explained; irregular verbs; shadowing</td><td>14 min</td></tr>
+      <tr><td>2 Vocabulary</td><td><i>feel / got</i>, <i>once</i>, <i>as if</i>, <i>before</i>, <i>schedule</i>, pronunciation</td><td>12 min</td></tr>
+      <tr><td>3 In / On / At</td><td>Time, place and media: rules, quiz and dictation</td><td>10 min</td></tr>
+      <tr><td>4 "Conseguir"</td><td><i>can</i>, <i>be able to</i>, <i>manage to</i>, <i>get</i>; <i>that / which</i></td><td>12 min</td></tr>
+      <tr><td>5 Used to</td><td>Fix the common mistakes</td><td>5 min</td></tr>
+      <tr><td>6 -ing nouns</td><td><i>sleeping bag</i>, <i>eating habits</i> and more</td><td>5 min</td></tr>
+      <tr><td>7 Writing</td><td>Write your paragraph and send your report</td><td>10 min</td></tr>
+    </tbody></table></div>
+  <p class="hint">Total: about 65 minutes. You can split it into two days.</p>
+</section>
+
+<section id="s1">
+  <div class="tab"><b>1</b><span>Past Simple</span><em>about 14 min</em></div>
+  <h2>Your speaking, corrected</h2>
+  <div class="steps"><b class="t">What to do · about 14 min</b><ol><li>Listen to audio 1 and answer the three questions <b>out loud</b>. Then write 2 or 3 sentences in the box.</li><li>Read the table: <b>You said → Better → Why</b>. Say each better sentence out loud.</li><li>Do <b>exercises A, B and C</b>.</li><li>Do <b>D</b>: listen to the corrected story and read it out loud with the audio (shadowing).</li></ol></div>
+  <div class="audio"><span class="n">🎧 1</span><span class="t">Three warm-up questions</span><audio controls preload="none" src="audio/c0-warmup.mp3"></audio></div>
+  <textarea data-k="warm" style="min-height:96px;margin-top:10px" aria-label="Warm-up answer" placeholder="Last Sunday I…"></textarea>
+
+  <h3>What you said and a better way to say it</h3>
+  <p class="hint">I changed names and private details, but kept your grammar and vocabulary.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>You said</th><th>Better</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><span class="wrong">in Sunday</span></td><td class="ok">on Sunday</td><td><span class="chip">★ NEW</span> days and dates use <b>on</b> (see part 3)</td></tr>
+      <tr><td><span class="wrong">a little said</span></td><td class="ok">a little sad</td><td><span class="chip">★ NEW</span> <b>sad</b> /sæd/ ≠ <b>said</b> /sed/ (past of <i>say</i>). Open your mouth more for /æ/.</td></tr>
+      <tr><td><span class="wrong">took our car to revision</span></td><td class="ok">took the car in for a service</td><td><span class="chip">✔ From class</span> <i>revision</i> in English means studying again for an exam. The car "revisão" is a <b>service</b>.</td></tr>
+      <tr><td><span class="wrong">I stopped to lunch</span></td><td class="ok">I stopped for lunch</td><td><span class="chip">✔ From class</span> <b>stop for</b> + noun. <b>Stop to</b> + verb = stop in order to do something: <i>I stopped to have lunch</i>. <b>Stop</b> + -ing = quit: <i>I stopped eating meat</i>.</td></tr>
+      <tr><td><span class="wrong">And final in the end of the day</span></td><td class="ok">And finally, at the end of the day</td><td><span class="chip">★ NEW</span> <b>final</b> is an adjective (<i>the final exam</i>). The adverb is <b>finally</b>. The fixed phrase is <b>at</b> the end of the day.</td></tr>
+      <tr><td><span class="wrong">I called to a friend</span></td><td class="ok">I called a friend</td><td><span class="chip">★ NEW</span> <b>call</b> + person: no preposition. Same with <i>I texted her</i>, <i>I phoned him</i>.</td></tr>
+      <tr><td><span class="wrong">I talked for a long time with them</span></td><td class="ok">I talked to them for a long time</td><td><span class="chip">★ NEW</span> word order: <b>talk to / with + person + for a long time</b>.</td></tr>
+      <tr><td><span class="wrong">for having a long relationship you need…</span></td><td class="ok">to have a long relationship, you need…</td><td><span class="chip">★ NEW</span> purpose = <b>to + base verb</b>. Also: <i>I believe (that)…</i></td></tr>
+      <tr><td><span class="wrong">I come back to my home</span></td><td class="ok">I came back home</td><td><span class="chip">✔ From class</span> past = <b>came</b>. <b>home</b> has no <i>to</i>: <i>go home, come home, get home</i>.</td></tr>
+      <tr><td><span class="wrong">I had a new lunch</span></td><td class="ok">I had a second lunch / another lunch</td><td><span class="chip">★ NEW</span> <b>new</b> = never had before. A repeat is <b>another</b> or <b>a second</b>.</td></tr>
+      <tr><td><span class="wrong">I saw a dorama</span></td><td class="ok">I watched a K-drama</td><td><span class="chip">★ NEW</span> <b>watch</b> a series, a movie or a game on purpose. <b>See</b> = notice, or a movie in the cinema: <i>I saw a bird</i>.</td></tr>
+    </tbody></table></div>
+  <div class="box yelt"><b>Great use of the Past Simple:</b> <i>stayed, worked, managed, called, talked, took, had, saw, felt, came</i>. After <b>didn't</b> the verb is always the <b>base form</b>: <i>I didn't <b>sleep</b> well</i> (not <span class="wrong">didn't slept</span>).</div>
+
+  <div class="ex" data-ex="sA"><div class="exh"><b>A</b>Choose the correct sentence part.</div><div id="sAbox"></div></div>
+  <div class="ex" data-ex="sB"><div class="exh"><b>B</b>Irregular verbs from your story: match the base verb with the past form.</div><div id="sBbox"></div></div>
+  <div class="ex" data-ex="sC"><div class="exh"><b>C</b>Write the verb in the Past Simple.</div><div id="sCbox"></div></div>
+  <h3>D · Shadowing: the corrected story</h3>
+  <div class="audio"><span class="n">🎧 2</span><span class="t">The corrected story: listen and read out loud with the voice</span><audio controls preload="none" src="audio/c1-shadowing.mp3"></audio></div>
+  <div class="text" id="story">
+    I <mark data-d="didn't + base verb">didn't sleep</mark> well <mark data-d="days: on Sunday">on</mark> Sunday because I <mark data-d="have an argument = discutir, brigar">had an argument</mark> with a friend, and I <mark data-d="felt = past of feel">felt</mark> a little <mark data-d="sad /sæd/, not said /sed/">sad</mark> for a while. I had breakfast, and then I <mark data-d="take the car in for a service = levar para a revisão">took my car in for a service</mark>. Yesterday I stayed home alone, in silence, but I worked and I <mark data-d="managed to = consegui (algo difícil)">managed to</mark> be productive. I stopped <mark data-d="stop for + noun">for</mark> lunch and had pizza. <mark data-d="finally = adverb">Finally</mark>, <mark data-d="at the end of the day: fixed phrase with AT">at the end of the day</mark>, I called a friend, and then I called <mark data-d="another = one more">another</mark> friend. I talked <mark data-d="talk to + person, then for a long time">to them for a long time</mark>. After that, I took my dog <mark data-d="take someone for a walk">for a walk</mark>. I believe that <mark data-d="purpose: to + base verb">to have</mark> a long relationship, you need to have difficult conversations. When I <mark data-d="came back home: no 'to'">came back home</mark>, I had a second lunch and I <mark data-d="watch = series, movies at home">watched</mark> a K-drama.
+  </div>
+  <p class="hint" id="defbox">Highlighted words: tap one to see why.</p>
+  <label class="donebox"><input type="checkbox" data-done="s1"> I finished this part</label>
+</section>
+
+<section id="s2">
+  <div class="tab"><b>2</b><span>Vocabulary</span><em>about 12 min</em></div>
+  <h2>Words from your notes</h2>
+  <div class="steps"><b class="t">What to do · about 12 min</b><ol><li>Press play on audio 3 and <b>repeat</b> each word or phrase.</li><li>Read the boxes about <b>feel</b>, <b>once</b>, <b>as if</b>, <b>before</b> and <b>schedule</b>.</li><li>Flip the <b>flashcards</b>. Before you flip, say a sentence with the word.</li><li>Do <b>A</b>, <b>B</b> and <b>C</b>. Check, fix the red answers, check again.</li></ol></div>
+  <div class="audio"><span class="n">🎧 3</span><span class="t">Words and phrases: listen and repeat</span><audio controls preload="none" src="audio/c2-vocab.mp3"></audio></div>
+
+  <h3>I'm feel? I feel, I'm feeling, I felt, I got</h3>
+  <div class="grid g2">
+    <div class="card c1"><b>I feel / I'm feeling</b> <span class="chip">✔ From class</span><br>✔ <b>I feel</b> sad. (a general or usual state)<br>✔ <b>I'm feeling</b> sad today. (right now, temporary)<br>✘ <span class="wrong">I'm feel</span> sad. Never <i>be</i> + base verb.<br><span class="hint">Both forms are correct with feelings. <i>I'm feeling</i> sounds more temporary.</span></div>
+    <div class="card c2"><b>I felt sad / I got sad</b> <span class="chip">✔ From class</span><br>✔ <b>I felt</b> sad. = I was in that state.<br>✔ <b>I got</b> sad. = I <b>became</b> sad (a change).<br>✔ I <b>got</b> angry when I read the message.<br><span class="hint"><i>get</i> + adjective = become: get tired, get hungry, get better.</span></div>
+  </div>
+
+  <h3>Once</h3>
+  <div class="tbl"><table><thead><tr><th>Meaning</th><th>Example</th><th></th></tr></thead><tbody>
+    <tr><td>one time</td><td>I have been to Rome <b>once</b>.</td><td><span class="chip">★ NEW</span></td></tr>
+    <tr><td>Once upon a time</td><td><b>Once upon a time</b>, there was a small village by the sea.</td><td><span class="chip">✔ From class</span></td></tr>
+    <tr><td>as soon as, after</td><td><b>Once</b> you finish, send me a message.</td><td><span class="chip">★ NEW</span></td></tr>
+    <tr><td>at once = immediately</td><td>Please come here <b>at once</b>.</td><td><span class="chip">★ NEW</span></td></tr>
+  </tbody></table></div>
+
+  <h3>As if</h3>
+  <div class="grid g2">
+    <div class="card c3"><b>as if + Past Simple</b> <span class="chip">★ NEW</span><br>for something <b>not real</b> or unlikely<br>He talks <b>as if</b> he <b>were</b> the boss. (he is not)<br>She looks at me <b>as if</b> I <b>were</b> a stranger.<br><span class="hint">In careful English we use <i>were</i> for I / he / she / it.</span></div>
+    <div class="card c4"><b>as if + present</b><br>for something that is <b>probably true</b><br>It looks <b>as if</b> it's going to rain.<br>It sounds <b>as if</b> you had a great weekend.<br><span class="hint"><i>as though</i> means the same. <i>like</i> is more informal: <i>It looks like rain.</i></span></div>
+  </div>
+
+  <h3>Before</h3>
+  <div class="tbl"><table><thead><tr><th>Use</th><th>Example</th><th></th></tr></thead><tbody>
+    <tr><td>before + noun</td><td>Call me <b>before</b> Friday.</td><td><span class="chip">✔ From class</span></td></tr>
+    <tr><td>before + -ing</td><td>I used to eat badly <b>before working out</b>.</td><td><span class="chip">★ NEW</span></td></tr>
+    <tr><td>before + subject + verb</td><td>Wash your hands <b>before</b> you eat.</td><td><span class="chip">★ NEW</span></td></tr>
+    <tr><td>before (at the end) = earlier in your life</td><td>I have seen this movie <b>before</b>.</td><td><span class="chip">★ NEW</span></td></tr>
+  </tbody></table></div>
+
+  <h3>Schedule and "healthy conversation" · pronunciation</h3>
+  <div class="grid g2">
+    <div class="card c1"><b>schedule</b> /ˈskedʒuːl/ <span class="chip">✔ From class</span><br>American English: <b>SKED-jool</b> (British: SHED-yool).<br>noun: <i>My schedule is full.</i> · <i>on schedule</i> = on time · <i>behind schedule</i> = late<br>verb: <i>Let's schedule a meeting.</i> (= plan a time)</div>
+    <div class="card c2"><b>healthy conversation</b> <span class="chip">✔ From class</span><br><b>HEL-thee</b>: say /θ/ with your tongue between your teeth.<br><b>con-ver-SAY-shun</b>: the stress is on <b>SAY</b>.<br><i>A healthy conversation is open and respectful.</i> A <i>healthy</i> person is in good health.</div>
+  </div>
+
+  <h3>Flashcards <span class="hint">(tap to flip)</span></h3>
+  <div class="grid g4" id="cards"></div>
+
+  <div class="ex" data-ex="vA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="vAbox"></div></div>
+  <div class="ex" data-ex="vB"><div class="exh"><b>B</b>Write the missing word.</div>
+    <div class="wb"><span>once</span><span>before</span><span>as if</span><span>schedule</span><span>felt</span><span>were / was</span></div><div id="vBbox"></div></div>
+  <div class="ex" data-ex="vC"><div class="exh"><b>C</b>Pronunciation quiz.</div><div id="vCbox"></div></div>
+  <label class="donebox"><input type="checkbox" data-done="s2"> I finished this part</label>
+</section>
+
+<section id="s3">
+  <div class="tab"><b>3</b><span>In / On / At</span><em>about 10 min</em></div>
+  <h2>In, on, at: time, place, media</h2>
+  <div class="steps"><b class="t">What to do · about 10 min</b><ol><li>Read your rule: <b>IN = big / wide</b>, <b>ON = medium</b>, <b>AT = small / exact</b>. Look at the table.</li><li>Do <b>A</b> (time) and <b>B</b> (place and media).</li><li>Do <b>C</b>: dictation with audio 4. Listen twice and type each sentence.</li></ol></div>
+  <div class="box bluet"><b>Your rule works:</b> IN = big or wide · ON = medium · AT = small or exact. <span class="hint">Think of a funnel: <b>in</b> (a long period) → <b>on</b> (a day) → <b>at</b> (an exact point).</span></div>
+  <div class="tbl"><table><thead><tr><th></th><th>IN</th><th>ON</th><th>AT</th></tr></thead><tbody>
+    <tr><td>Time</td><td>July · 2027 · spring · the last century · <b>in 2 days</b> (after 2 days) · in the morning / afternoon / evening</td><td>Sunday · dates (<b>on</b> March 3rd) · my birthday · Christmas Day</td><td>night · 2 p.m. · 1 o'clock · noon · midnight</td></tr>
+    <tr><td>Place</td><td>Brazil · America · Santa Rita (country, city) · a room · a box</td><td>the farm · the table · the wall · the street · the avenue</td><td>the bakery · the bus stop · 90 Main Street (an address)</td></tr>
+    <tr><td>Media</td><td>a book · an e-mail · a page · the Bible · a magazine · the newspaper</td><td>Instagram · YouTube · Spotify · TV · the radio · the internet</td><td></td></tr>
+  </tbody></table></div>
+  <div class="grid g2">
+    <div class="card c1"><span class="chip">★ NEW</span> <b>Small differences</b><br>• <b>in</b> the morning / afternoon / evening, but <b>at</b> night.<br>• US: <b>on</b> the weekend. UK: <b>at</b> the weekend.<br>• US: <b>on</b> the street. UK: <b>in</b> the street.</div>
+    <div class="card c2"><span class="chip">★ NEW</span> <b>on time vs in time</b><br>• <b>on time</b> = at the planned time: <i>The train was on time.</i><br>• <b>in time</b> = before it is too late: <i>We arrived in time to see the start.</i></div>
+  </div>
+  <div class="ex" data-ex="pA"><div class="exh"><b>A</b>Time: choose in, on or at.</div><div id="pAbox"></div></div>
+  <div class="ex" data-ex="pB"><div class="exh"><b>B</b>Place and media: choose in, on or at.</div><div id="pBbox"></div></div>
+  <div class="ex" data-ex="pC"><div class="exh"><b>C</b>Dictation: listen and write what you hear.</div>
+    <div class="audio"><span class="n">🎧 4</span><span class="t">Six sentences, each read twice</span><audio controls preload="none" src="audio/c3-dictation.mp3"></audio></div><div id="pCbox"></div></div>
+  <label class="donebox"><input type="checkbox" data-done="s3"> I finished this part</label>
+</section>
+
+<section id="s4">
+  <div class="tab"><b>4</b><span>"Conseguir"</span><em>about 12 min</em></div>
+  <h2>can, be able to, manage to, get</h2>
+  <div class="steps"><b class="t">What to do · about 12 min</b><ol><li>Read the four boxes. Notice which one needs <b>effort</b>.</li><li>Do <b>A</b> (choose) and <b>B</b> (fix the sentence).</li><li>Read the box about <b>that / which</b>, then do <b>C</b>.</li></ol></div>
+  <div class="grid g2">
+    <div class="card c1"><b>can</b> · general ability now <span class="chip">✔ From class</span><br>I <b>can</b> do it. (Eu consigo fazer.)<br><span class="hint">Past: <i>could</i> for a general ability (<i>I could swim when I was six</i>). For ONE specific success use <i>was able to</i> or <i>managed to</i>. <span class="chip">★ NEW</span></span></div>
+    <div class="card c2"><b>be able to</b> · ability, any tense <span class="chip">✔ From class</span><br>I <b>was</b> finally <b>able to</b> study English.<br>I <b>will be able to</b> help you. (not <span class="wrong">will can</span>)<br>I <b>haven't been able to</b> sleep.<br><span class="hint">Adverbs go after <i>be</i>: <i>I was <b>finally</b> able</i>, not <span class="wrong">I finally was able</span>. <span class="chip">★ NEW</span></span></div>
+    <div class="card c3"><b>manage to</b> · succeed in something difficult <span class="chip">✔ From class</span><br>I <b>managed to</b> finish all the work I needed.<br>She <b>didn't manage to</b> call you.<br><span class="hint">Pattern: <b>manage to + base verb</b>. In the past: <i>managed to</i>. Do not say <span class="wrong">I manage to finish yesterday</span>.</span></div>
+    <div class="card c4"><b>get</b> + something · obtain <span class="chip">✔ From class</span><br>I <b>got</b> a new car. (consegui / comprei / ganhei)<br>I <b>got</b> a ticket for the concert.<br><span class="hint"><i>get</i> is informal and general. Also: <i>succeed in + -ing</i>: <i>She succeeded in finishing the course.</i> (formal) <span class="chip">★ NEW</span></span></div>
+  </div>
+  <div class="ex" data-ex="cA"><div class="exh"><b>A</b>Choose the best answer.</div><div id="cAbox"></div></div>
+  <div class="ex" data-ex="cB"><div class="exh"><b>B</b>Fix the mistake: write the correct sentence.</div><div id="cBbox"></div></div>
+  <h3>That / which: when can you omit it?</h3>
+  <div class="box yelt"><b>Rule <span class="chip">✔ From class</span></b> You can <b>omit that / which</b> when it is the <b>object</b> of the verb in the small clause (there is a new subject after it).<br>✔ the work <b>(that)</b> <u>I</u> needed to finish · the car <b>(that)</b> <u>we</u> bought<br>✘ You <b>cannot omit</b> it when it is the <b>subject</b> (a verb comes right after it): the girl <b>that</b> sold me flowers · the app <b>that</b> helps me.<br><span class="hint"><span class="chip">★ NEW</span> Use <b>that</b> for people or things, <b>which</b> for things only, and <b>who</b> for people. With a comma, use <b>which</b>: <i>My phone, <b>which</b> is old, still works.</i></span></div>
+  <div class="ex" data-ex="cC"><div class="exh"><b>C</b>Can you omit "that" in each sentence?</div><div id="cCbox"></div></div>
+  <label class="donebox"><input type="checkbox" data-done="s4"> I finished this part</label>
+</section>
+
+<section id="s5">
+  <div class="tab"><b>5</b><span>Used to</span><em>about 5 min</em></div>
+  <h2>Used to: fix the common mistakes</h2>
+  <div class="steps"><b class="t">What to do · about 5 min</b><ol><li>Read the box. After <b>used to</b> comes a <b>base verb</b>.</li><li>Listen to audio 5 and repeat. Say <b>/juːst tə/</b>, with no <i>d</i> sound.</li><li>Do <b>A</b> and <b>B</b>.</li></ol></div>
+  <div class="audio"><span class="n">🎧 5</span><span class="t">Four sentences with used to</span><audio controls preload="none" src="audio/c4-usedto.mp3"></audio></div>
+  <div class="grid g3">
+    <div class="card c1"><b>+</b> I <b>used to</b> call my mom every day.<br><span class="hint">past habit that stopped</span></div>
+    <div class="card c2"><b>–</b> I <b>didn't use to</b> eat healthy.<br><span class="hint">no <i>d</i> after <i>didn't</i></span></div>
+    <div class="card c3"><b>?</b> <b>Did</b> you <b>use to</b> study English?<br><span class="hint">no <i>d</i> after <i>did</i></span></div>
+  </div>
+  <div class="box bluet"><span class="chip">★ NEW</span> <b>used to + base verb</b> works for habits (<i>I used to run</i>) and for states (<i>I used to be shy</i>). <b>would</b> can replace it only for repeated actions, not states: <i>Every summer we would visit my grandma.</i> Do not mix it up with <b>be used to + -ing</b> (= accustomed to), which you studied in the Lesson 6 homework.</div>
+  <div class="ex" data-ex="uA"><div class="exh"><b>A</b>Choose the correct answer.</div><div id="uAbox"></div></div>
+  <div class="ex" data-ex="uB"><div class="exh"><b>B</b>Fix the mistake in each sentence.</div><div id="uBbox"></div></div>
+  <label class="donebox"><input type="checkbox" data-done="s5"> I finished this part</label>
+</section>
+
+<section id="s6">
+  <div class="tab"><b>6</b><span>-ing nouns</span><em>about 5 min</em></div>
+  <h2>Eating habits, sleeping bag</h2>
+  <div class="steps"><b class="t">What to do · about 5 min</b><ol><li>Read the rule. The <b>-ing word</b> says what the second word is <b>for</b>.</li><li>Listen to audio 6 and repeat. Stress the <b>first</b> word: <b>SLEEP</b>ing bag.</li><li>Do <b>A</b> (pictures), <b>B</b> (match) and <b>C</b> (complete).</li></ol></div>
+  <div class="box bluet"><span class="chip">★ NEW</span> <b>-ing + noun</b> is a compound noun. A <b>sleeping bag</b> is a bag <b>for sleeping</b>. <b>Eating habits</b> are habits <b>about eating</b>. Compare: <b>a sleeping baby</b> = a baby who is sleeping (this -ing is an adjective, and both words are stressed).</div>
+  <div class="audio"><span class="n">🎧 6</span><span class="t">Six -ing nouns: listen and repeat</span><audio controls preload="none" src="audio/c5-ing.mp3"></audio></div>
+  <div class="ex" data-ex="iA"><div class="exh"><b>A</b>What is it called? Write the two words.</div><div class="grid g4" id="iAbox"></div></div>
+  <div class="ex" data-ex="iB"><div class="exh"><b>B</b>Match the meaning with the noun.</div><div id="iBbox"></div></div>
+  <div class="ex" data-ex="iC"><div class="exh"><b>C</b>Write the -ing word.</div><div id="iCbox"></div></div>
+  <label class="donebox"><input type="checkbox" data-done="s6"> I finished this part</label>
+</section>
+
+<section id="wrap">
+  <div class="tab"><b>7</b><span>Writing and report</span><em>about 10 min</em></div>
+  <h2>Last step</h2>
+  <div class="steps"><b class="t">What to do · about 10 min</b><ol><li>Rate yourself honestly with the sliders.</li><li>Write a paragraph of about <b>90 words</b>: <i>My last weekend</i>. Use the <b>Past Simple</b> (5 verbs), <b>in / on / at</b> (3 times), <b>once</b> or <b>before</b>, <b>managed to</b> or <b>was able to</b>, <b>used to</b> and one <b>-ing noun</b>.</li><li>Type your name, press <b>Copy my report</b> and send it to your teacher.</li></ol></div>
+  <div class="box"><b>Self-check</b><br><label><input type="checkbox" data-chk="c1"> I used 5 Past Simple verbs (and <i>didn't</i> + base verb)</label><br><label><input type="checkbox" data-chk="c2"> I used in, on or at three times</label><br><label><input type="checkbox" data-chk="c3"> I used <i>managed to</i> or <i>was able to</i></label><br><label><input type="checkbox" data-chk="c4"> I used <i>used to</i> with a base verb</label><br><label><input type="checkbox" data-chk="c5"> I used one -ing noun</label></div>
+  <div id="rates"></div>
+  <h3>Your paragraph</h3>
+  <textarea id="hw" aria-label="Paragraph draft" placeholder="Last weekend I…"></textarea>
+  <div class="tools"><span class="score" id="wc">0 words</span><button class="btn sec" id="copy">Copy text</button></div>
+  <h3>Your report</h3>
+  <p><label>Your name: <input class="free" id="nm" autocomplete="name" style="width:min(100%,260px)"></label></p>
+  <div class="tools"><button class="btn" id="rep">Copy my report</button><span class="score" id="repmsg" aria-live="polite"></span></div>
+  <textarea id="repbox" readonly aria-label="Report" style="min-height:120px;display:none"></textarea>
+  <footer>Audio: synthetic voices (Kokoro). Photos: Wikimedia Commons, see credits below. Your answers are saved only in this browser.<div id="credits"></div></footer>
+</section>
+</main>
+
+<script>
+
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const store = { get(k){ try{ return localStorage.getItem('l5:'+k) }catch(e){ return null } }, set(k,v){ try{ localStorage.setItem('l5:'+k, v) }catch(e){} } };
+const norm = s => (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z0-9' ]+/g,' ').replace(/\s+/g,' ').trim();
+function mc(id,list){ $(id).innerHTML=list.map((q,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${q[0]}</span><div class="opts ans" data-a="${'abc'[q[2]]}">${q[1].map((o,j)=>`<button data-v="${'abc'[j]}">${'abc'[j]}  ${o}</button>`).join('')}</div></div>`).join('') }
+const fillers=(id,list,w)=>{$(id).innerHTML=list.map((g,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q">${g[0].replace('_',`<input class="ans" style="width:${w||150}px" data-a="${g[1]}" autocomplete="off">`)}</span></div>`).join('')};
+const fixer=(id,list)=>{$(id).innerHTML=list.map((e,i)=>`<div class="item" style="display:block"><p style="margin:0 0 4px"><span class="no" style="display:inline-block;margin-right:8px">${i+1}</span><span class="wrong">${e[0]}</span></p><input class="ans w" style="width:100%" data-a="${e[1]}" autocomplete="off" placeholder="Write the correct sentence" aria-label="Correct sentence ${i+1}"></div>`).join('')};
+const matcher=(id,list)=>{const defs=list.map(m=>m[1]).sort((a,b)=>a.localeCompare(b));$(id).innerHTML=list.map((m,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><b>${m[0]}</b></span><select class="ans" data-a="${m[1]}"><option value="">choose…</option>${defs.map(d=>`<option>${d}</option>`).join('')}</select></div>`).join('')};
+
+// ----- part 1
+mc('#sAbox',[
+["I didn't sleep well _ Sunday.",["in","on","at"],1],
+["I felt a little _ for a while.",["said","sad","sed"],1],
+["I stopped _ lunch.",["for","to","at"],0],
+["_, at the end of the day, I called a friend.",["Final","Finally","At final"],1],
+["I _ a friend in the evening.",["called to","called for","called"],2],
+["_ have a long relationship, you need difficult conversations.",["For","To","Having"],1],
+["I had a big lunch, and later I had _ lunch.",["a new","another","other"],1],
+["I _ a K-drama last night.",["saw","watched","looked"],1],
+["I didn't _ well on Sunday.",["slept","sleep","sleeping"],1],
+["I came back _ at six.",["to home","at home","home"],2]]);
+matcher('#sBbox',[["feel","felt"],["get","got"],["take","took"],["come","came"],["see","saw"],["have","had"],["sleep","slept"]]);
+fillers('#sCbox',[["I _ (not / sleep) well on Sunday.","didn't sleep|did not sleep"],["I _ (feel) a little sad.","felt"],["She _ (take) the dog for a walk.","took"],["We _ (come) back home at six.","came"],["He _ (stay) home alone yesterday.","stayed"]],150);
+$$('#story mark').forEach(m=>m.addEventListener('click',()=>{$('#defbox').textContent=m.dataset.d}));
+$$('textarea[data-k]').forEach(t=>{t.value=store.get(t.dataset.k)||'';t.addEventListener('input',()=>store.set(t.dataset.k,t.value))});
+
+// ----- part 2
+const CARDS=[
+["argument","noun","a disagreement in which people say angry things","We had an argument about money.","discussão, briga (não 'discussion')"],
+["service","noun","regular check of a car or machine","I took my car in for a service.","revisão (do carro)"],
+["productive","adj.","doing or achieving a lot","It was a very productive day.","produtivo"],
+["healthy","adj.","good for your body or mind","A healthy conversation is honest.","saudável"],
+["schedule","noun / verb","a plan of times; to plan a time","My schedule is full. / Let's schedule a call.","agenda, horário; agendar"],
+["once","adv. / conj.","one time; as soon as","I went there once. / Once you finish, call me.","uma vez; assim que"],
+["at once","phrase","immediately","Come here at once.","imediatamente"],
+["as if","conj.","in a way that seems like","He talks as if he were the boss.","como se"],
+["before","prep. / conj. / adv.","earlier than; earlier in your life","Wash your hands before you eat.","antes (de)"],
+["take for a walk","phrase","go out with a pet or a child to walk","I took my dog for a walk.","levar para passear"],
+["get sad / get angry","phrase","become sad or angry","I got angry when I read it.","ficar triste / com raiva"],
+["stop for lunch","phrase","pause to eat lunch","We stopped for lunch at noon.","parar para almoçar"]];
+$('#cards').innerHTML=CARDS.map(c=>`<div class="flash" tabindex="0" role="button" aria-label="Flashcard: ${c[0]}. Press Enter to flip"><div class="in"><div class="a"><span>${c[0]}<small>${c[1]}</small></span></div><div class="b"><u>${c[2]}</u><i>“${c[3]}”</i><span class="hint">PT: ${c[4]}</span></div></div></div>`).join('');
+$$('.flash').forEach(f=>{const t=()=>f.classList.toggle('f');f.addEventListener('click',t);f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+mc('#vAbox',[
+["I _ tired today.",["feel","am feel","feels"],0],
+["Right now I _ a little nervous.",["'m feeling","am feel","feeled"],0],
+["At first he was happy, but after the call he _ angry.",["got","had","made"],0],
+["_ upon a time, there was a small village.",["One","Once","Before"],1],
+["I have only been there _.",["once","one","at once"],0],
+["She looks at me _ I were a stranger.",["as if","as like","like if"],0],
+["Wash your hands _ eating.",["before","once","as if"],0],
+["How do we say 'schedule' in American English?",["SKED-jool","SHED-yool","SKED-yool"],0]]);
+fillers('#vBbox',[["I have seen this movie _ .","before"],["It sounds _ you had a great weekend.","as if"],["I _ (feel) very tired yesterday.","felt"],["_ you finish the report, send it to me.","Once"],["He talks as if he _ (be) the boss.","were|was"],["We are behind _ . We need more time.","schedule"]],140);
+mc('#vCbox',[["How do we say 'healthy'?",["HEL-thee","HEE-lthy","HEL-tee"],0],["Where is the stress in 'conversation'?",["con-ver-SAY-shun","CON-ver-say-shun","con-VER-say-shun"],0],["Which word do you say with /æ/?",["sad","said","both"],0]]);
+
+// ----- part 3
+mc('#pAbox',[
+["My class is _ Monday.",["in","on","at"],1],
+["The meeting is _ 2 p.m.",["in","on","at"],2],
+["The store opens _ the morning.",["in","on","at"],0],
+["We are going to the beach _ July.",["in","on","at"],0],
+["I can't sleep _ night.",["in","on","at"],2],
+["The package will arrive _ 2 days.",["in","on","at"],0],
+["The party is _ my birthday.",["in","on","at"],1],
+["I was born _ 1990.",["in","on","at"],0]]);
+mc('#pBbox',[
+["She lives _ Brazil.",["in","on","at"],0],
+["He is waiting _ the bakery.",["in","on","at"],2],
+["Put the keys _ the table.",["in","on","at"],1],
+["The store is _ Main Street. (US)",["in","on","at"],1],
+["Meet me _ 90 Oak Avenue.",["in","on","at"],2],
+["I read about it _ a magazine.",["in","on","at"],0],
+["I saw the video _ Instagram.",["in","on","at"],1],
+["She listens to podcasts _ Spotify.",["in","on","at"],1]]);
+const DICT=["My class is on Monday at two o'clock.","We are going to the beach in July.","I can't sleep at night.","She lives in Brazil.","Meet me at the bakery.","I saw the video on Instagram."];
+$('#pCbox').innerHTML=DICT.map((d,i)=>`<div class="item"><span class="no">${i+1}</span><span class="q"><input class="ans w" data-a="${d}" autocomplete="off"></span></div>`).join('');
+
+// ----- part 4
+mc('#cAbox',[
+["I _ speak English now. (general ability)",["can","manage","got"],0],
+["Yesterday it was very hard, but I _ finish all the reports.",["could","managed to","can"],1],
+["I'll _ visit you next month.",["can","be able to","manage"],1],
+["After weeks of searching, I _ a new apartment.",["got","managed","was able"],0],
+["I _ able to sleep last night.",["wasn't","don't","didn't"],0],
+["They didn't _ to fix the car.",["manage","managed","can"],0],
+["I finally _ talk to her.",["was able to","am able","able to"],0],
+["He worked all night and _ the project on time.",["managed to finish","can finish","was able finish"],0]]);
+fixer('#cBbox',[["I finally was able to study English.","I was finally able to study English."],["Yesterday I manage to finish the work.","Yesterday I managed to finish the work."],["I will can help you tomorrow.","I will be able to help you tomorrow."],["She managed finish all the work.","She managed to finish all the work."]]);
+mc('#cCbox',[["The work that I needed to finish was long.",["Yes, omit it","No, keep it"],0],["The girl that sold me flowers was kind.",["Yes, omit it","No, keep it"],1],["The car that we bought is red.",["Yes, omit it","No, keep it"],0],["The woman that called me is my teacher.",["Yes, omit it","No, keep it"],1],["This is the book that I told you about.",["Yes, omit it","No, keep it"],0],["The app that helps me study is free.",["Yes, omit it","No, keep it"],1]]);
+
+// ----- part 5
+mc('#uAbox',[
+["I _ live in a small town.",["used to","use to","was use to"],0],
+["She didn't _ like coffee.",["used to","use to","uses to"],1],
+["Did you _ play soccer?",["use to","used to","using to"],0],
+["We _ have a dog when I was a child.",["used to","use to","are used to"],0],
+["Which sentence is correct?",["I used to went to the gym.","I used to go to the gym.","I use to go to the gym."],1],
+["I _ eat badly before working out. (past habit)",["used to","am used to","use to"],0]]);
+fixer('#uBbox',[["I used to called my mom every day.","I used to call my mom every day."],["I didn't used to eat healthy when I was a child.","I didn't use to eat healthy when I was a child."],["Did you used to study English when you were younger?","Did you use to study English when you were younger?"],["I use to run every day.","I used to run every day."]]);
+
+// ----- part 6
+const PICS=[["bag","sleeping bag"],["pool","swimming pool"],["washer","washing machine"],["shoes","running shoes"]];
+$('#iAbox').innerHTML=PICS.map((p,i)=>`<div class="pic"><figure class="photo"><img src="img/photos/${p[0]}.jpg" alt="Picture ${i+1}" loading="lazy"></figure><b>${i+1}</b><input class="ans" data-a="${p[1]}" autocomplete="off" placeholder="two words" aria-label="Picture ${i+1} name"></div>`).join('');
+matcher('#iBbox',[["a room for waiting","waiting room"],["habits about eating","eating habits"],["a bag for shopping","shopping bag"],["glasses for reading","reading glasses"],["a license to drive","driving license"],["a room for dining","dining room"]]);
+fillers('#iCbox',[["a _ room (for waiting)","waiting"],["_ shoes (for running)","running"],["a _ license (to drive)","driving"],["a _ list (things to buy)","shopping"],["_ glasses (for reading)","reading"]],140);
+
+// ---------- exercises engine ----------
+function getVal(el){ if(el.classList.contains('opts')){const b=el.querySelector('[aria-pressed=true]');return b?b.dataset.v:''} return el.value }
+function setVal(el,v){ if(el.classList.contains('opts')){ $$('button',el).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v)) } else el.value=v }
+function mark(el,s){ el.classList.remove('good','bad'); if(s) el.classList.add(s) }
+$$('.opts.ans').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('button',g).forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');mark(g,null)}));
+$$('.ex[data-ex]').forEach(ex=>{
+  const id=ex.dataset.ex, items=$$('.ans',ex);
+  const bar=document.createElement('div'); bar.className='tools';
+  bar.innerHTML='<button class="btn">Check</button><button class="btn sec">Show answers</button><button class="btn sec">Reset</button><span class="score" aria-live="polite"></span>';
+  ex.appendChild(bar);
+  const [chk,show,reset]=$$('button',bar), score=$('.score',bar);
+  const ok=el=>{const raw=el.dataset.a, v=getVal(el); if(el.classList.contains('opts')||el.tagName==='SELECT') return norm(raw.split('|')[0])===norm(v); return raw.split('|').map(norm).includes(norm(v))};
+  try{(JSON.parse(store.get(id)||'[]')).forEach((v,i)=>items[i]&&setVal(items[i],v))}catch(e){}
+  const save=()=>store.set(id,JSON.stringify(items.map(getVal)));
+  ex.addEventListener('input',save);ex.addEventListener('change',save);ex.addEventListener('click',e=>{if(e.target.closest('.opts'))save()});
+  items.forEach(el=>el.addEventListener('input',()=>mark(el,null)));
+  chk.onclick=()=>{let n=0;items.forEach(el=>{const r=ok(el);if(r)n++;mark(el,getVal(el)===''?null:(r?'good':'bad'))});score.textContent=`${n} / ${items.length}`+(n===items.length?' 🎉':'');store.set('score-'+id,n+' / '+items.length)};
+  show.onclick=()=>{items.forEach(el=>{setVal(el,el.dataset.a.split('|')[0]);mark(el,'good')});score.textContent='';save()};
+  reset.onclick=()=>{items.forEach(el=>{setVal(el,'');mark(el,null)});score.textContent='';save()};
+});
+
+// ---------- progress, nav ----------
+const PARTS=[["s1","Past Simple"],["s2","Vocabulary"],["s3","In/On/At"],["s4","Conseguir"],["s5","Used to"],["s6","-ing nouns"],["wrap","Writing"]];
+$('#nav').innerHTML=[['plan','Start']].concat(PARTS).map(p=>`<a href="#${p[0]}" data-t="${p[0]}">${p[1]}</a>`).join('');
+const dones=$$('[data-done]');
+dones.forEach(d=>{d.checked=store.get('done-'+d.dataset.done)==='1';d.addEventListener('change',()=>{store.set('done-'+d.dataset.done,d.checked?'1':'0');prog()})});
+const words=()=>$('#hw').value.trim().split(/\s+/).filter(Boolean).length;
+function prog(){const n=dones.filter(d=>d.checked).length+(words()>=90?1:0);const tot=dones.length+1;$('#pct').textContent=Math.round(n/tot*100)+'%';$('#progfill').style.width=(n/tot*100)+'%';$('#now').textContent=n+' of '+tot+' parts finished'}
+const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id))})},{rootMargin:'-30% 0px -60% 0px'}):null;
+if(io)['plan'].concat(PARTS.map(p=>p[0])).forEach(id=>{const el=document.getElementById(id);el&&io.observe(el)});
+$$('[data-chk]').forEach(c=>{c.checked=store.get('chk-'+c.dataset.chk)==='1';c.addEventListener('change',()=>store.set('chk-'+c.dataset.chk,c.checked?'1':'0'))});
+
+// ---------- self rating, writing ----------
+const RATES=["I can correct my own Past Simple mistakes","I can use in, on and at correctly","I can use be able to and manage to","I can use used to with a base verb","I can pronounce the tricky words"];
+$('#rates').innerHTML=RATES.map((r,i)=>`<div class="range"><span>${r}</span><input type="range" min="1" max="5" value="${store.get('rate'+i)||3}" data-r="${i}" aria-label="${r}"><b id="rv${i}">${store.get('rate'+i)||3}/5</b></div>`).join('');
+$$('[data-r]').forEach(r=>r.addEventListener('input',()=>{$('#rv'+r.dataset.r).textContent=r.value+'/5';store.set('rate'+r.dataset.r,r.value)}));
+const hw=$('#hw'),wc=$('#wc');hw.value=store.get('hw')||'';const count=()=>{wc.textContent=words()+' words'};count();
+hw.addEventListener('input',()=>{store.set('hw',hw.value);count();prog()});prog();
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText(hw.value);e.target.textContent='Copied ✓'}catch(_){hw.select()}setTimeout(()=>e.target.textContent='Copy text',1500)};
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')$$('audio').forEach(a=>a!==e.target&&a.pause())},true);
+
+// ---------- report ----------
+const NAMES={sA:'Past Simple quiz',sB:'Irregular verbs',sC:'Past Simple gaps',vA:'Vocabulary quiz',vB:'Vocabulary gaps',vC:'Pronunciation quiz',pA:'In/on/at: time',pB:'In/on/at: place and media',pC:'Dictation',cA:'Conseguir quiz',cB:'Fix the sentence',cC:'That / which',uA:'Used to quiz',uB:'Used to fix',iA:'-ing pictures',iB:'-ing match',iC:'-ing complete'};
+const nm=$('#nm');nm.value=store.get('nm')||'';nm.addEventListener('input',()=>store.set('nm',nm.value));
+$('#rep').onclick=async()=>{
+  const L=['HOMEWORK Lesson 5 (Past Simple review, in/on/at, be able to / manage to, used to, -ing nouns)','Name: '+(nm.value||'(no name)'),'Parts finished: '+dones.filter(d=>d.checked).length+' of '+dones.length,'','SCORES (last check)'];
+  Object.keys(NAMES).forEach(k=>L.push('- '+NAMES[k]+': '+(store.get('score-'+k)||'not checked')));
+  L.push('','SELF-RATING');$$('[data-r]').forEach(r=>L.push('- '+r.getAttribute('aria-label')+': '+r.value+'/5'));
+  const w=store.get('warm');if(w)L.push('','WARM-UP ANSWER',w);
+  L.push('','PARAGRAPH ('+words()+' words)',hw.value||'(empty)');
+  const txt=L.join('\n'),box=$('#repbox');box.value=txt;box.style.display='block';
+  try{await navigator.clipboard.writeText(txt);$('#repmsg').textContent='Copied ✓ Now paste it in your message to your teacher.'}catch(_){box.select();$('#repmsg').textContent='Select the text below and copy it.'}
+};
+const CREDITS=[{"what": "Cover", "title": "File:Havelock Island, Sandy lagoon, Andaman Islands.jpg", "artist": "Vyacheslav Argenberg", "license": "CC BY 4.0"}, {"what": "Sleeping bag", "title": "File:Tent, sleeping bag, and backpack.jpg", "artist": "Steve Bittinger", "license": "CC BY 2.0"}, {"what": "Swimming pool", "title": "File:Brloh, open-air swimming pool, empty 01.jpg", "artist": "Czeva", "license": "CC BY-SA 4.0"}, {"what": "Washing machine", "title": "File:New Magtag washing machine June 26, 2009.jpg", "artist": "Birdies100", "license": "CC BY-SA 2.0"}, {"what": "Running shoes", "title": "File:ECCO BIOM running shoe.jpg", "artist": "Thomas Dahlstrøm Nielsen", "license": "CC BY-SA 4.0"}];
+$('#credits').innerHTML='<p>'+CREDITS.map(x=>`${x.what}: “${x.title.replace(/^File:/,'').replace(/\.\w+$/,'')}” by ${x.artist||'unknown'} (${x.license})`).join(' · ')+'</p>';
+</script>
+
+</body>
+</html>
